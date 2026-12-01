@@ -906,86 +906,57 @@ h3{font-size:20px;line-height:1.28}
 }
 @media (max-width:1020px){.nav-links a.activo{color:#fff}}
 
-/* ═══════════ CAPA CREATIVA · moderna e interactiva ═══════════ */
-:root{--violeta:#7C5CFF;--cian:#22D3EE;--grad:linear-gradient(120deg,#5B8CFF 0%,#7C5CFF 45%,#22D3EE 100%)}
+/* ═══════════ CAPA CREATIVA · sobria (colores sólidos) ═══════════ */
 html{scroll-behavior:smooth}
-#af-prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:200;pointer-events:none}
-/* Nav cristal */
-.nav{backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
-.nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--grad);opacity:.55}
-/* Botones */
-.btn--azul{background:var(--grad);background-size:160% 100%;background-position:0 0;transition:background-position .5s ease,transform .25s ease,box-shadow .25s;position:relative;overflow:hidden}
-.btn--azul:hover{background:var(--grad);background-size:160% 100%;background-position:100% 0;box-shadow:0 14px 30px -12px rgba(124,92,255,.75)}
-.btn--azul::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-20deg);transition:left .6s ease}
-.btn--azul:hover::after{left:130%}
-.btn{will-change:transform}
+#af-prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--laton);z-index:200;pointer-events:none}
+.nav{backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
 .nav .btn{flex:none;white-space:nowrap}
-/* Rótulos como píldoras */
-.rotulo{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 12px;border-radius:16px;max-width:100%;border:1px solid rgba(91,140,255,.28);background:rgba(91,140,255,.08);backdrop-filter:blur(6px)}
-.rotulo::before{border-radius:50%!important;width:7px!important;height:7px!important;background:var(--grad)!important;box-shadow:0 0 0 4px rgba(124,92,255,.18);animation:af-pulso 2.4s ease-in-out infinite}
-.oscuro .rotulo{border-color:rgba(147,180,255,.25);background:rgba(147,180,255,.07)}
-@keyframes af-pulso{0%,100%{box-shadow:0 0 0 3px rgba(124,92,255,.2)}50%{box-shadow:0 0 0 7px rgba(124,92,255,.04)}}
-/* Titulares */
+.btn{will-change:transform}
+.btn--azul{position:relative;overflow:hidden}
+.btn--azul::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:rgba(255,255,255,.22);transform:skewX(-20deg);transition:left .6s ease}
+.btn--azul:hover::after{left:130%}
+.rotulo{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 12px;border-radius:6px;max-width:100%;border:1px solid rgba(27,92,240,.25);background:rgba(27,92,240,.06)}
+.rotulo::before{border-radius:50%!important;width:7px!important;height:7px!important;background:var(--laton)!important;animation:af-pulso 2.4s ease-in-out infinite}
+.oscuro .rotulo{border-color:rgba(147,180,255,.28);background:rgba(147,180,255,.07)}
+@keyframes af-pulso{0%,100%{box-shadow:0 0 0 3px rgba(201,162,39,.25)}50%{box-shadow:0 0 0 7px rgba(201,162,39,.05)}}
 .cab h2{letter-spacing:-.035em}
 .hero h1{font-size:clamp(40px,6vw,76px);line-height:1.02}
-.hero h1 em,.oscuro h2 em,h2 em{background:var(--grad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:af-grad 7s ease-in-out infinite alternate}
-@keyframes af-grad{to{background-position:100% 0}}
-/* Hero aurora */
-.hero{background:radial-gradient(1200px 600px at 80% -10%,#1b2a73 0%,transparent 60%),var(--tinta)}
+/* Hero: figuras de línea que flotan (sin degradados) */
 .aurora{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;mix-blend-mode:screen;will-change:transform}
-.aurora i:nth-child(1){width:46vw;height:46vw;left:-12vw;top:-14vw;background:#2f5bff;animation:af-f1 18s ease-in-out infinite alternate}
-.aurora i:nth-child(2){width:38vw;height:38vw;right:-8vw;top:6vw;background:#7C5CFF;animation:af-f2 22s ease-in-out infinite alternate}
-.aurora i:nth-child(3){width:30vw;height:30vw;left:35vw;bottom:-16vw;background:#14b8d4;opacity:.38;animation:af-f3 26s ease-in-out infinite alternate}
-@keyframes af-f1{to{transform:translate(9vw,7vw) scale(1.15)}}
-@keyframes af-f2{to{transform:translate(-8vw,9vw) scale(.9)}}
-@keyframes af-f3{to{transform:translate(-12vw,-5vw) scale(1.2)}}
+.aurora i{position:absolute;border:1px solid rgba(147,180,255,.22);will-change:transform}
+.aurora i:nth-child(1){width:34vw;height:34vw;max-width:520px;max-height:520px;border-radius:50%;right:-6vw;top:8vw;animation:af-f1 22s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:18vw;height:18vw;max-width:260px;max-height:260px;border-radius:50%;border-color:rgba(201,162,39,.4);left:44vw;bottom:-6vw;animation:af-f2 18s ease-in-out infinite alternate}
+.aurora i:nth-child(3){width:12vw;height:12vw;max-width:170px;max-height:170px;border-radius:18px;left:-3vw;top:16vw;transform:rotate(20deg);animation:af-f3 26s ease-in-out infinite alternate}
+@keyframes af-f1{to{transform:translate(-4vw,5vw) scale(1.12)}}
+@keyframes af-f2{to{transform:translate(-5vw,-4vw) scale(1.25)}}
+@keyframes af-f3{from{transform:rotate(20deg)}to{transform:translate(5vw,6vw) rotate(70deg)}}
 .hero-foto{perspective:900px}
 .hero-foto img{transition:transform .25s ease-out;transform-style:preserve-3d;position:relative;z-index:1}
-.hero-foto::before{content:"";position:absolute;inset:-3px;border-radius:calc(var(--r-l) + 3px);background:conic-gradient(from var(--ang,0deg),#5B8CFF,#7C5CFF,#22D3EE,#5B8CFF);z-index:0;filter:blur(14px);opacity:.75;animation:af-gira 9s linear infinite}
-@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes af-gira{to{--ang:360deg}}
-.foto-chip{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);animation:af-flota 5s ease-in-out infinite alternate;z-index:2}
+.foto-chip{animation:af-flota 5s ease-in-out infinite alternate;z-index:2}
 @keyframes af-flota{to{transform:translateY(-8px)}}
-/* Cifras */
-.cifra{transition:transform .3s,background .3s;border-radius:var(--r-m)}
-.cifra b{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.cifra{transition:transform .3s;border-radius:var(--r-m)}
 .cifra:hover{transform:translateY(-4px)}
-/* Tarjetas con foco que sigue el cursor */
-.puerta,.inst,.pieza,.mas-card,.publico,.via,.taller,.tira-items li,.rsv-card{position:relative;overflow:hidden;isolation:isolate;--mx:50%;--my:0%}
-.puerta::after,.inst::after,.pieza::after,.mas-card::after,.publico::after,.via::after,.taller::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(124,92,255,.16),rgba(34,211,238,.07) 40%,transparent 70%)}
-.puerta:hover::after,.inst:hover::after,.pieza:hover::after,.mas-card:hover::after,.publico:hover::after,.via:hover::after,.taller:hover::after{opacity:1}
-.mas-card::after,.oscuro .via::after{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(147,180,255,.2),rgba(124,92,255,.1) 40%,transparent 70%)}
-.puerta,.inst,.pieza,.publico,.taller{border-radius:20px;transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s,border-color .35s}
-.puerta:hover,.inst:hover,.pieza:hover,.publico:hover{border-color:transparent;box-shadow:0 0 0 1.5px rgba(124,92,255,.55),0 30px 60px -30px rgba(60,60,200,.45);transform:translateY(-7px)}
-.puerta-n,.inst-n{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-/* Secciones claras con malla suave */
-.seccion--papel{background:radial-gradient(900px 420px at 8% 0%,rgba(91,140,255,.12),transparent 60%),radial-gradient(700px 380px at 95% 100%,rgba(124,92,255,.10),transparent 60%),var(--papel)}
-.seccion:not(.oscuro):not(.seccion--papel){background:radial-gradient(800px 360px at 100% 0%,rgba(34,211,238,.07),transparent 60%),#fff}
-/* Revelado más vivo */
-.rev{transform:translateY(34px) scale(.97);filter:blur(6px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1),filter .8s}
+/* Tarjetas: línea de acento que crece + elevación */
+.puerta,.inst,.pieza,.mas-card,.publico,.via,.taller{position:relative;overflow:hidden;isolation:isolate}
+.puerta::after,.inst::after,.pieza::after,.publico::after,.taller::after,.via::after,.mas-card::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--laton);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s cubic-bezier(.2,.7,.3,1);pointer-events:none}
+.puerta:hover::after,.inst:hover::after,.pieza:hover::after,.publico:hover::after,.taller:hover::after,.via:hover::after,.mas-card:hover::after{transform:scaleX(1)}
+.puerta,.inst,.pieza,.publico,.taller{border-radius:14px;transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s,border-color .35s}
+.puerta:hover,.inst:hover,.pieza:hover,.publico:hover{transform:translateY(-6px)}
+.rev{transform:translateY(30px);filter:blur(5px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1),filter .8s}
 .rev.vista{transform:none;filter:none}
-/* Cuadrículas con entrada alternada */
-.puertas>.rev:nth-child(odd),.inst.rev:nth-child(odd){transform:translate(-26px,30px) scale(.97)}
-.puertas>.rev:nth-child(even),.inst.rev:nth-child(even){transform:translate(26px,30px) scale(.97)}
+.puertas>.rev:nth-child(odd),.inst.rev:nth-child(odd){transform:translate(-24px,28px)}
+.puertas>.rev:nth-child(even),.inst.rev:nth-child(even){transform:translate(24px,28px)}
 .puertas>.rev.vista,.inst.rev.vista{transform:none}
-/* Hitos de trayectoria */
 .hito::before{transition:transform .3s,box-shadow .3s}
 .hito:hover::before{transform:scale(1.8)}
-/* Foco de ratón global en secciones oscuras */
-.oscuro{--sx:50%;--sy:0%}
-.oscuro>.env{position:relative;z-index:1}
-@media (hover:hover) and (pointer:fine){
-  #proyectos::after,#que-hago::after,#mas-alla::after,#contacto::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px circle at var(--sx) var(--sy),rgba(124,92,255,.14),transparent 65%)}
-}
 @media (max-width:720px){
-  .aurora i{filter:blur(50px)}
-  .rev,.puertas>.rev:nth-child(odd),.puertas>.rev:nth-child(even),.inst.rev:nth-child(odd),.inst.rev:nth-child(even){transform:translateY(24px);filter:none}
+  .aurora i{display:none}
+  .rev,.puertas>.rev:nth-child(odd),.puertas>.rev:nth-child(even),.inst.rev:nth-child(odd),.inst.rev:nth-child(even){transform:translateY(22px);filter:none}
   .rev.vista{transform:none}
   .hero h1{font-size:clamp(34px,10vw,48px)}
 }
 @media (prefers-reduced-motion:reduce){
-  .aurora i,.hero-foto::before,.foto-chip,.rotulo::before,.hero h1 em,h2 em{animation:none!important}
+  .aurora i,.foto-chip,.rotulo::before{animation:none!important}
   .rev{filter:none;transform:none;opacity:1}
 }
 </style>
@@ -1031,7 +1002,7 @@ html{scroll-behavior:smooth}
         <h1>Formo docentes y construyo <em>programas educativos</em> que funcionan.</h1>
         <p class="entrada">Soy Angela Farfán: IA Product Manager, diseñadora instruccional y gestora de proyectos educativos. Capacito a docentes, diseño currículos y cursos, implemento programas virtuales y dirijo proyectos educativos para instituciones del Perú y del extranjero.</p>
         <div class="hero-cta">
-          <a class="btn btn--azul" href="#trabajo">Ver portafolio</a>
+          <a class="btn btn--azul" href="portafolio.html">Ver portafolio</a>
           <a class="btn btn--linea" href="#quien-soy">Conoce mi trayectoria</a>
         </div>
         <p class="hero-micro">Respuesta el mismo día · Todo el Perú y proyectos internacionales · Cobro en soles o dólares</p>
@@ -1443,6 +1414,7 @@ html{scroll-behavior:smooth}
       <p class="rotulo">Mi trabajo</p>
       <h2>Portafolio <em>abierto</em></h2>
       <p class="entrada">Sin formularios ni contraseñas. Entra, revisa y saca tus propias conclusiones.</p>
+      <a class="btn btn--azul" href="portafolio.html" style="margin-top:22px">Ver portafolio completo</a>
     </div>
     <div class="porta">
       <a class="pieza rev" href="https://www.canva.com/design/DAF-Bnoo_bg/SbpXXbqA7yHcnCBCxO21Hg/view" target="_blank" rel="noopener">
@@ -2030,7 +2002,7 @@ Object.assign(DIC, {"Escritura": "Writing", "Mi otra faceta": "My other side", "
 
 Object.assign(DIC, {"Más allá del aula": "Beyond the classroom", "Perfil multidisciplinario": "Multidisciplinary profile", "Más allá del": "Beyond the", "aula": "classroom", "Antes de formar docentes escribí noticias, produje televisión y armé campañas. Esa mezcla de comunicación, relaciones públicas, gestión de proyectos, emprendimiento e inteligencia artificial está en todo lo que hago.": "Before training teachers I wrote news, produced television and built campaigns. That mix of communication, public relations, project management, entrepreneurship and artificial intelligence is in everything I do.", "PRENSA Y RR.PP.": "PRESS & PR", "Periodista y relacionista pública": "Journalist and public relations specialist", "Notas, entrevistas, cobertura de eventos y relación con medios.": "News pieces, interviews, event coverage and media relations.", "REDES Y MARKETING": "SOCIAL MEDIA & MARKETING", "Gestión de redes y campañas": "Social media management and campaigns", "Redes sociales y campañas con Meta y TikTok Ads.": "Social media and campaigns with Meta and TikTok Ads.", "ASISTENTES DE IA": "AI ASSISTANTS", "IA hecha a la medida": "Tailor-made AI", "AECITO, el asistente de SIQA y la plataforma siqa.lat.": "AECITO, the SIQA assistant and the siqa.lat platform.", "EVENTOS Y COMUNIDADES": "EVENTS & COMMUNITIES", "Del escenario a la grabación": "From the stage to the recording", "Ponencias desde 2019 y cuatro canales de YouTube con mis eventos.": "Talks since 2019 and four YouTube channels with my events.", "RESPONSABILIDAD SOCIAL": "SOCIAL RESPONSIBILITY", "Educación con impacto social": "Education with social impact", "Programas para emprendedores de bajos recursos en Acción Emprendedora.": "Programs for low-income entrepreneurs at Acción Emprendedora.", "DIRECCIÓN Y PRODUCCIÓN": "DIRECTION & PRODUCTION", "Videos institucionales": "Institutional videos", "Dirigí y produje para Minagri, Hospital Rebagliati, Sinatemss y Midis.": "I directed and produced for Minagri, Hospital Rebagliati, Sinatemss and Midis.", "Conocer mi perfil multidisciplinario": "Explore my multidisciplinary profile", "Ruta 2015–2026, ponencias, redacciones, redes y producciones.": "2015–2026 timeline, talks, press writing, social media and productions."});
 
-Object.assign(DIC, {"Ver portafolio":"View portfolio","Conoce mi trayectoria":"Discover my background"});
+Object.assign(DIC, {"Ver portafolio completo":"View full portfolio","Ver portafolio":"View portfolio","Conoce mi trayectoria":"Discover my background"});
 function traducirPagina(){
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
     acceptNode(n){
