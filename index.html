@@ -959,6 +959,42 @@ html{scroll-behavior:smooth}
   .aurora i,.foto-chip,.rotulo::before{animation:none!important}
   .rev{filter:none;transform:none;opacity:1}
 }
+
+/* ═══════════ MENÚ DINÁMICO: menos opciones + desplegables ═══════════ */
+.nav-links{gap:26px}
+.nav-links a{font-size:14.5px}
+.dd{position:relative}
+.dd-b{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14.5px;color:#C3CFEC;background:none;border:0;cursor:pointer;padding:6px 0;white-space:nowrap;transition:color .2s}
+.dd-b svg{transition:transform .25s}
+.dd-b:hover,.dd.abierto .dd-b,.dd.tiene-activo .dd-b{color:#fff}
+.nav.claro .dd-b{color:var(--gris)}
+.nav.claro .dd-b:hover,.nav.claro .dd.abierto .dd-b,.nav.claro .dd.tiene-activo .dd-b{color:var(--tinta)}
+.dd.tiene-activo .dd-b{box-shadow:0 1.5px 0 var(--laton)}
+.dd-m{position:absolute;top:calc(100% + 12px);left:-16px;min-width:220px;background:var(--tinta);border:1px solid rgba(147,180,255,.22);border-radius:12px;padding:8px;box-shadow:0 24px 48px -20px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .22s,transform .22s,visibility .22s}
+.dd-m::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.nav.claro .dd-m{background:#fff;border-color:var(--linea);box-shadow:0 24px 48px -24px rgba(10,18,48,.35)}
+.dd-m a{display:block;padding:11px 14px;border-radius:8px;color:#C3CFEC;font-size:14.5px}
+.dd-m a::after{display:none}
+.dd-m a:hover{background:rgba(147,180,255,.12);color:#fff}
+.nav.claro .dd-m a{color:var(--gris)}
+.nav.claro .dd-m a:hover{background:var(--papel);color:var(--tinta)}
+.nav.claro .dd-m a.activo{color:var(--azul)}
+@media (hover:hover){.dd:hover .dd-m{opacity:1;visibility:visible;transform:none}.dd:hover .dd-b svg{transform:rotate(180deg)}}
+.dd:focus-within .dd-m,.dd.abierto .dd-m{opacity:1;visibility:visible;transform:none}
+.dd.abierto .dd-b svg{transform:rotate(180deg)}
+.nav.claro .lang button[aria-pressed="true"]{color:#fff}
+@media (min-width:1021px) and (max-width:1260px){.nav-links{gap:20px}}
+@media (max-width:1020px){
+  .nav-links{max-height:calc(100vh - 66px);overflow-y:auto}
+  .dd{border-bottom:1px solid rgba(147,180,255,.1)}
+  .dd-b{width:100%;justify-content:space-between;padding:14px 0;font-size:16px;color:#E4EAFA}
+  .dd-m{position:static;opacity:1;visibility:visible;transform:none;display:none;min-width:0;background:transparent;border:0;box-shadow:none;padding:0 0 10px 14px}
+  .dd-m::before{display:none}
+  .dd.abierto .dd-m{display:block}
+  .dd:focus-within:not(.abierto) .dd-m{display:none}
+  .dd-m a{border-bottom:0;padding:11px 8px;color:#B9C6E6}
+  .nav.claro .dd-b{color:#E4EAFA}.nav.claro .dd-m a{color:#B9C6E6}
+}
 </style>
 </head>
 <body>
@@ -973,15 +1009,25 @@ html{scroll-behavior:smooth}
       </span>
     </a>
     <div class="nav-links" id="menu">
-      <a href="#talleres">Talleres</a>
       <a href="#servicios">Servicios</a>
-      <a href="#trabajo">Trabajo</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#quien-soy">Quién soy</a>
-      <a href="#que-hago">Qué hago</a>
-      <a href="#agenda">Eventos</a>
-      <a href="#mas-alla">Más allá del aula</a>
-      <a href="desencanto.html">Escritura</a>
+      <a href="#talleres">Talleres</a>
+      <a href="portafolio.html">Portafolio</a>
+      <div class="dd">
+        <button type="button" class="dd-b" aria-expanded="false" aria-haspopup="true">Sobre mí <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="dd-m">
+          <a href="#quien-soy">Quién soy</a>
+          <a href="#que-hago">Qué hago</a>
+          <a href="#proyectos">Proyectos</a>
+        </div>
+      </div>
+      <div class="dd">
+        <button type="button" class="dd-b" aria-expanded="false" aria-haspopup="true">Más <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="dd-m">
+          <a href="#agenda">Eventos</a>
+          <a href="#mas-alla">Más allá del aula</a>
+          <a href="desencanto.html">Escritura</a>
+        </div>
+      </div>
       <a href="#contacto">Contacto</a>
     </div>
     <div class="lang" id="lang" role="group" aria-label="Idioma / Language" data-noi18n>
@@ -2002,7 +2048,7 @@ Object.assign(DIC, {"Escritura": "Writing", "Mi otra faceta": "My other side", "
 
 Object.assign(DIC, {"Más allá del aula": "Beyond the classroom", "Perfil multidisciplinario": "Multidisciplinary profile", "Más allá del": "Beyond the", "aula": "classroom", "Antes de formar docentes escribí noticias, produje televisión y armé campañas. Esa mezcla de comunicación, relaciones públicas, gestión de proyectos, emprendimiento e inteligencia artificial está en todo lo que hago.": "Before training teachers I wrote news, produced television and built campaigns. That mix of communication, public relations, project management, entrepreneurship and artificial intelligence is in everything I do.", "PRENSA Y RR.PP.": "PRESS & PR", "Periodista y relacionista pública": "Journalist and public relations specialist", "Notas, entrevistas, cobertura de eventos y relación con medios.": "News pieces, interviews, event coverage and media relations.", "REDES Y MARKETING": "SOCIAL MEDIA & MARKETING", "Gestión de redes y campañas": "Social media management and campaigns", "Redes sociales y campañas con Meta y TikTok Ads.": "Social media and campaigns with Meta and TikTok Ads.", "ASISTENTES DE IA": "AI ASSISTANTS", "IA hecha a la medida": "Tailor-made AI", "AECITO, el asistente de SIQA y la plataforma siqa.lat.": "AECITO, the SIQA assistant and the siqa.lat platform.", "EVENTOS Y COMUNIDADES": "EVENTS & COMMUNITIES", "Del escenario a la grabación": "From the stage to the recording", "Ponencias desde 2019 y cuatro canales de YouTube con mis eventos.": "Talks since 2019 and four YouTube channels with my events.", "RESPONSABILIDAD SOCIAL": "SOCIAL RESPONSIBILITY", "Educación con impacto social": "Education with social impact", "Programas para emprendedores de bajos recursos en Acción Emprendedora.": "Programs for low-income entrepreneurs at Acción Emprendedora.", "DIRECCIÓN Y PRODUCCIÓN": "DIRECTION & PRODUCTION", "Videos institucionales": "Institutional videos", "Dirigí y produje para Minagri, Hospital Rebagliati, Sinatemss y Midis.": "I directed and produced for Minagri, Hospital Rebagliati, Sinatemss and Midis.", "Conocer mi perfil multidisciplinario": "Explore my multidisciplinary profile", "Ruta 2015–2026, ponencias, redacciones, redes y producciones.": "2015–2026 timeline, talks, press writing, social media and productions."});
 
-Object.assign(DIC, {"Ver portafolio completo":"View full portfolio","Ver portafolio":"View portfolio","Conoce mi trayectoria":"Discover my background"});
+Object.assign(DIC, {"Sobre mí":"About me","Más":"More","Ver portafolio completo":"View full portfolio","Ver portafolio":"View portfolio","Conoce mi trayectoria":"Discover my background"});
 function traducirPagina(){
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
     acceptNode(n){
@@ -2620,6 +2666,24 @@ reiniciarBot();
   elegirTipo("gratis");
 })();
 
+
+
+/* ─── Menús desplegables ─── */
+(function(){
+  const dds = [...document.querySelectorAll(".dd")];
+  dds.forEach(d => d.querySelector(".dd-b").addEventListener("click", e => {
+    e.stopPropagation();
+    const ab = d.classList.contains("abierto");
+    dds.forEach(x => { x.classList.remove("abierto"); x.querySelector(".dd-b").setAttribute("aria-expanded","false"); });
+    if (!ab){ d.classList.add("abierto"); d.querySelector(".dd-b").setAttribute("aria-expanded","true"); }
+  }));
+  const cerrar = () => dds.forEach(x => { x.classList.remove("abierto"); x.querySelector(".dd-b").setAttribute("aria-expanded","false"); });
+  document.addEventListener("click", cerrar);
+  addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
+  dds.forEach(d => d.querySelectorAll("a").forEach(a => a.addEventListener("click", cerrar)));
+  const marca = () => dds.forEach(d => d.classList.toggle("tiene-activo", !!d.querySelector("a.activo")));
+  addEventListener("scroll", marca, {passive:true}); marca();
+})();
 
 /* ─── Menú: resalta la sección que se está leyendo ─── */
 (function(){
