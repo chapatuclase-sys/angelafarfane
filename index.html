@@ -751,7 +751,7 @@ h3{font-size:20px;line-height:1.28}
 @media (max-width:600px){.formacion--grid{grid-template-columns:1fr}}
 
 /* ─── Talleres en vivo ─── */
-.talleres{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px;align-items:stretch}
+.talleres{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;align-items:stretch}
 .taller{
   border:1px solid var(--linea);border-radius:var(--r-l);padding:30px 26px;background:var(--blanco);
   display:flex;flex-direction:column;transition:border-color .22s,box-shadow .22s,transform .22s;position:relative;
@@ -905,6 +905,89 @@ h3{font-size:20px;line-height:1.28}
   .nav .btn{padding:9px 16px;font-size:13.5px}
 }
 @media (max-width:1020px){.nav-links a.activo{color:#fff}}
+
+/* ═══════════ CAPA CREATIVA · moderna e interactiva ═══════════ */
+:root{--violeta:#7C5CFF;--cian:#22D3EE;--grad:linear-gradient(120deg,#5B8CFF 0%,#7C5CFF 45%,#22D3EE 100%)}
+html{scroll-behavior:smooth}
+#af-prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:200;pointer-events:none}
+/* Nav cristal */
+.nav{backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+.nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--grad);opacity:.55}
+/* Botones */
+.btn--azul{background:var(--grad);background-size:160% 100%;background-position:0 0;transition:background-position .5s ease,transform .25s ease,box-shadow .25s;position:relative;overflow:hidden}
+.btn--azul:hover{background:var(--grad);background-size:160% 100%;background-position:100% 0;box-shadow:0 14px 30px -12px rgba(124,92,255,.75)}
+.btn--azul::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-20deg);transition:left .6s ease}
+.btn--azul:hover::after{left:130%}
+.btn{will-change:transform}
+.nav .btn{flex:none;white-space:nowrap}
+/* Rótulos como píldoras */
+.rotulo{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 12px;border-radius:16px;max-width:100%;border:1px solid rgba(91,140,255,.28);background:rgba(91,140,255,.08);backdrop-filter:blur(6px)}
+.rotulo::before{border-radius:50%!important;width:7px!important;height:7px!important;background:var(--grad)!important;box-shadow:0 0 0 4px rgba(124,92,255,.18);animation:af-pulso 2.4s ease-in-out infinite}
+.oscuro .rotulo{border-color:rgba(147,180,255,.25);background:rgba(147,180,255,.07)}
+@keyframes af-pulso{0%,100%{box-shadow:0 0 0 3px rgba(124,92,255,.2)}50%{box-shadow:0 0 0 7px rgba(124,92,255,.04)}}
+/* Titulares */
+.cab h2{letter-spacing:-.035em}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.02}
+.hero h1 em,.oscuro h2 em,h2 em{background:var(--grad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:af-grad 7s ease-in-out infinite alternate}
+@keyframes af-grad{to{background-position:100% 0}}
+/* Hero aurora */
+.hero{background:radial-gradient(1200px 600px at 80% -10%,#1b2a73 0%,transparent 60%),var(--tinta)}
+.aurora{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;mix-blend-mode:screen;will-change:transform}
+.aurora i:nth-child(1){width:46vw;height:46vw;left:-12vw;top:-14vw;background:#2f5bff;animation:af-f1 18s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:38vw;height:38vw;right:-8vw;top:6vw;background:#7C5CFF;animation:af-f2 22s ease-in-out infinite alternate}
+.aurora i:nth-child(3){width:30vw;height:30vw;left:35vw;bottom:-16vw;background:#14b8d4;opacity:.38;animation:af-f3 26s ease-in-out infinite alternate}
+@keyframes af-f1{to{transform:translate(9vw,7vw) scale(1.15)}}
+@keyframes af-f2{to{transform:translate(-8vw,9vw) scale(.9)}}
+@keyframes af-f3{to{transform:translate(-12vw,-5vw) scale(1.2)}}
+.hero-foto{perspective:900px}
+.hero-foto img{transition:transform .25s ease-out;transform-style:preserve-3d;position:relative;z-index:1}
+.hero-foto::before{content:"";position:absolute;inset:-3px;border-radius:calc(var(--r-l) + 3px);background:conic-gradient(from var(--ang,0deg),#5B8CFF,#7C5CFF,#22D3EE,#5B8CFF);z-index:0;filter:blur(14px);opacity:.75;animation:af-gira 9s linear infinite}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes af-gira{to{--ang:360deg}}
+.foto-chip{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);animation:af-flota 5s ease-in-out infinite alternate;z-index:2}
+@keyframes af-flota{to{transform:translateY(-8px)}}
+/* Cifras */
+.cifra{transition:transform .3s,background .3s;border-radius:var(--r-m)}
+.cifra b{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.cifra:hover{transform:translateY(-4px)}
+/* Tarjetas con foco que sigue el cursor */
+.puerta,.inst,.pieza,.mas-card,.publico,.via,.taller,.tira-items li,.rsv-card{position:relative;overflow:hidden;isolation:isolate;--mx:50%;--my:0%}
+.puerta::after,.inst::after,.pieza::after,.mas-card::after,.publico::after,.via::after,.taller::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(124,92,255,.16),rgba(34,211,238,.07) 40%,transparent 70%)}
+.puerta:hover::after,.inst:hover::after,.pieza:hover::after,.mas-card:hover::after,.publico:hover::after,.via:hover::after,.taller:hover::after{opacity:1}
+.mas-card::after,.oscuro .via::after{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(147,180,255,.2),rgba(124,92,255,.1) 40%,transparent 70%)}
+.puerta,.inst,.pieza,.publico,.taller{border-radius:20px;transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s,border-color .35s}
+.puerta:hover,.inst:hover,.pieza:hover,.publico:hover{border-color:transparent;box-shadow:0 0 0 1.5px rgba(124,92,255,.55),0 30px 60px -30px rgba(60,60,200,.45);transform:translateY(-7px)}
+.puerta-n,.inst-n{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+/* Secciones claras con malla suave */
+.seccion--papel{background:radial-gradient(900px 420px at 8% 0%,rgba(91,140,255,.12),transparent 60%),radial-gradient(700px 380px at 95% 100%,rgba(124,92,255,.10),transparent 60%),var(--papel)}
+.seccion:not(.oscuro):not(.seccion--papel){background:radial-gradient(800px 360px at 100% 0%,rgba(34,211,238,.07),transparent 60%),#fff}
+/* Revelado más vivo */
+.rev{transform:translateY(34px) scale(.97);filter:blur(6px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1),filter .8s}
+.rev.vista{transform:none;filter:none}
+/* Cuadrículas con entrada alternada */
+.puertas>.rev:nth-child(odd),.inst.rev:nth-child(odd){transform:translate(-26px,30px) scale(.97)}
+.puertas>.rev:nth-child(even),.inst.rev:nth-child(even){transform:translate(26px,30px) scale(.97)}
+.puertas>.rev.vista,.inst.rev.vista{transform:none}
+/* Hitos de trayectoria */
+.hito::before{transition:transform .3s,box-shadow .3s}
+.hito:hover::before{transform:scale(1.8)}
+/* Foco de ratón global en secciones oscuras */
+.oscuro{--sx:50%;--sy:0%}
+.oscuro>.env{position:relative;z-index:1}
+@media (hover:hover) and (pointer:fine){
+  #proyectos::after,#que-hago::after,#mas-alla::after,#contacto::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px circle at var(--sx) var(--sy),rgba(124,92,255,.14),transparent 65%)}
+}
+@media (max-width:720px){
+  .aurora i{filter:blur(50px)}
+  .rev,.puertas>.rev:nth-child(odd),.puertas>.rev:nth-child(even),.inst.rev:nth-child(odd),.inst.rev:nth-child(even){transform:translateY(24px);filter:none}
+  .rev.vista{transform:none}
+  .hero h1{font-size:clamp(34px,10vw,48px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .aurora i,.hero-foto::before,.foto-chip,.rotulo::before,.hero h1 em,h2 em{animation:none!important}
+  .rev{filter:none;transform:none;opacity:1}
+}
 </style>
 </head>
 <body>
@@ -951,7 +1034,8 @@ h3{font-size:20px;line-height:1.28}
           <a class="btn btn--azul" href="#para-ti">Ver qué puedo hacer por ti
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn--linea" href="#quien-soy">Conocer mi trayectoria</a>
+          <a class="btn btn--linea" href="#trabajo">Ver portafolio</a>
+          <a class="btn btn--linea" href="#quien-soy">Conoce mi trayectoria</a>
         </div>
         <p class="hero-micro">Respuesta el mismo día · Todo el Perú y proyectos internacionales · Cobro en soles o dólares</p>
       </div>
@@ -1047,21 +1131,6 @@ h3{font-size:20px;line-height:1.28}
       <p class="entrada">Sesiones virtuales en vivo para aprender a usar inteligencia artificial con criterio pedagógico y aplicarla a tus propios materiales.</p>
     </div>
     <div class="talleres">
-      <article class="taller taller--activo rev">
-        <span class="taller-estado"><span class="punto"></span>Taller disponible</span>
-        <h3>Crea y mejora tus materiales educativos con IA</h3>
-        <p>Aprende a usar inteligencia artificial con criterios pedagógicos y aplícala con Claude, ChatGPT, NotebookLM y SIQA.lat para crear, revisar y mejorar una actividad de aprendizaje y su rúbrica.</p>
-        <ul class="taller-datos">
-          <li><b>Fecha</b>Sábado 5 de diciembre de 2026</li>
-          <li><b>Horario</b>6:00 a 8:00 p. m. (hora de Perú)</li>
-          <li><b>Dónde</b>En vivo por Google Meet</li>
-          <li><b>Precio</b>S/99 hasta el 30 de noviembre · S/120 del 1 al 5 de diciembre</li>
-          <li><b>Incluye</b>Grabación, PDF, certificado, 60 créditos SIQA y Kit Creativo</li>
-        </ul>
-        <a class="btn btn--azul" href="taller-ia-materiales-educativos.html">Ver taller e inscribirme
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </article>
       <article class="taller taller--pronto rev">
         <span class="taller-estado">Próximamente</span>
         <h3>Taller de Inteligencia Artificial para materiales educativos</h3>
@@ -1847,7 +1916,7 @@ h3{font-size:20px;line-height:1.28}
   </div>
   <div class="bot-hilo" id="botHilo" aria-live="polite"></div>
   <div class="bot-opciones" id="botOpciones"></div>
-  <p class="bot-pie" id="botPie">Respuestas automáticas · Para inscribirte o coordinar una propuesta, Angela te atiende por WhatsApp</p>
+  <p class="bot-pie" id="botPie">Respuestas automáticas · Para coordinar una propuesta, Angela te atiende por WhatsApp</p>
 </div>
 
 
@@ -1964,6 +2033,7 @@ Object.assign(DIC, {"Escritura": "Writing", "Mi otra faceta": "My other side", "
 
 Object.assign(DIC, {"Más allá del aula": "Beyond the classroom", "Perfil multidisciplinario": "Multidisciplinary profile", "Más allá del": "Beyond the", "aula": "classroom", "Antes de formar docentes escribí noticias, produje televisión y armé campañas. Esa mezcla de comunicación, relaciones públicas, gestión de proyectos, emprendimiento e inteligencia artificial está en todo lo que hago.": "Before training teachers I wrote news, produced television and built campaigns. That mix of communication, public relations, project management, entrepreneurship and artificial intelligence is in everything I do.", "PRENSA Y RR.PP.": "PRESS & PR", "Periodista y relacionista pública": "Journalist and public relations specialist", "Notas, entrevistas, cobertura de eventos y relación con medios.": "News pieces, interviews, event coverage and media relations.", "REDES Y MARKETING": "SOCIAL MEDIA & MARKETING", "Gestión de redes y campañas": "Social media management and campaigns", "Redes sociales y campañas con Meta y TikTok Ads.": "Social media and campaigns with Meta and TikTok Ads.", "ASISTENTES DE IA": "AI ASSISTANTS", "IA hecha a la medida": "Tailor-made AI", "AECITO, el asistente de SIQA y la plataforma siqa.lat.": "AECITO, the SIQA assistant and the siqa.lat platform.", "EVENTOS Y COMUNIDADES": "EVENTS & COMMUNITIES", "Del escenario a la grabación": "From the stage to the recording", "Ponencias desde 2019 y cuatro canales de YouTube con mis eventos.": "Talks since 2019 and four YouTube channels with my events.", "RESPONSABILIDAD SOCIAL": "SOCIAL RESPONSIBILITY", "Educación con impacto social": "Education with social impact", "Programas para emprendedores de bajos recursos en Acción Emprendedora.": "Programs for low-income entrepreneurs at Acción Emprendedora.", "DIRECCIÓN Y PRODUCCIÓN": "DIRECTION & PRODUCTION", "Videos institucionales": "Institutional videos", "Dirigí y produje para Minagri, Hospital Rebagliati, Sinatemss y Midis.": "I directed and produced for Minagri, Hospital Rebagliati, Sinatemss and Midis.", "Conocer mi perfil multidisciplinario": "Explore my multidisciplinary profile", "Ruta 2015–2026, ponencias, redacciones, redes y producciones.": "2015–2026 timeline, talks, press writing, social media and productions."});
 
+Object.assign(DIC, {"Ver portafolio":"View portfolio","Conoce mi trayectoria":"Discover my background"});
 function traducirPagina(){
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
     acceptNode(n){
@@ -2017,9 +2087,8 @@ document.querySelectorAll("#lang button").forEach(b =>
 
 
 
-/* ─── Asistente (taller en vivo · servicios · quién es Angela) ─── */
+/* ─── Asistente (servicios · quién es Angela · Desencanto) ─── */
 const BOT_TALLER = false;           /* true solo en la página del taller */
-const aTaller = h => BOT_TALLER ? h : "taller-ia-materiales-educativos.html" + (h === "#inicio" ? "" : h);
 const aIndex = h => (BOT_TALLER ? "index.html" : "") + h;
 let botLang = "es";
 if (BOT_TALLER){
@@ -2028,74 +2097,16 @@ if (BOT_TALLER){
 }
 const idiomaBot = () => (typeof idioma !== "undefined" ? idioma : botLang);
 
-/* Etapa del taller según la hora de Perú (UTC-5) */
-function etapaTaller(){
-  const t = Date.now();
-  return t < Date.parse("2026-12-01T00:00:00-05:00") ? "promo"
-       : t < Date.parse("2026-12-05T18:00:00-05:00") ? "regular" : "cerrado";
-}
-const tallerCerrado = () => etapaTaller() === "cerrado";
-
-const INSCRIBIR = {
-  es:{t:"Quiero inscribirme por WhatsApp", w:"Hola Angela, quiero inscribirme en el taller «Crea y mejora tus materiales educativos con IA» del sábado 5 de diciembre."},
-  en:{t:"Sign me up on WhatsApp", w:"Hi Angela, I'd like to sign up for the workshop “Create and improve your teaching materials with AI” on Saturday, December 5."}
-};
-const CONSULTA_TALLER = {
-  es:{t:"Consultar por WhatsApp", w:"Hola Angela, tengo una consulta sobre el taller «Crea y mejora tus materiales educativos con IA»."},
-  en:{t:"Ask on WhatsApp", w:"Hi Angela, I have a question about the workshop “Create and improve your teaching materials with AI”."}
-};
-const VER_TALLER = {
-  es:{t:"Ver el taller e inscribirme", h:aTaller("#inicio"), azul:true},
-  en:{t:"See the workshop and sign up", h:aTaller("#inicio"), azul:true}
-};
-const ctaTaller = L => tallerCerrado() ? CONSULTA_TALLER[L] : (BOT_TALLER ? INSCRIBIR[L] : VER_TALLER[L]);
-
-const PRECIO = {
-  es:{
-    promo:"Hoy aplica el <b>precio promocional: S/ 99</b>, vigente hasta el 30 de noviembre.\n\nDesde el 1 de diciembre pasa al <b>precio regular: S/ 120</b>, hasta el cierre de inscripciones.",
-    regular:"El <b>precio regular es S/ 120</b>, vigente del 1 al 5 de diciembre hasta el cierre de inscripciones.\n\nLa promoción de S/ 99 terminó el 30 de noviembre.",
-    cerrado:"Las inscripciones para esta fecha ya cerraron.\n\nEl taller tuvo un precio promocional de S/ 99 hasta el 30 de noviembre y un precio regular de S/ 120 del 1 al 5 de diciembre.",
-    cola:"\n\nLa inscripción incluye el taller en vivo, la grabación, la presentación en PDF, 60 créditos gratuitos en SIQA, el certificado digital de participación, el Kit Creativo SIQA y materiales complementarios."},
-  en:{
-    promo:"Today the <b>promotional price applies: S/ 99</b>, valid until November 30.\n\nFrom December 1 it becomes the <b>regular price: S/ 120</b>, until registration closes.",
-    regular:"The <b>regular price is S/ 120</b>, valid from December 1 to 5 until registration closes.\n\nThe S/ 99 promotion ended on November 30.",
-    cerrado:"Registration for this date is now closed.\n\nThe workshop had a promotional price of S/ 99 until November 30 and a regular price of S/ 120 from December 1 to 5.",
-    cola:"\n\nRegistration includes the live workshop, the recording, the PDF slides, 60 free credits on SIQA, a digital certificate of participation, the SIQA Creative Kit and complementary materials."}
-};
-
 const BOT = {
   es:{
     titulo:"Asistente de Angela Farfán",
     estado:"Responde al instante",
-    pie:"Respuestas automáticas · Para inscribirte o coordinar una propuesta, Angela te atiende por WhatsApp",
+    pie:"Respuestas automáticas · Para coordinar una propuesta, Angela te atiende por WhatsApp",
     etiqueta:"Asistente",
     abrirLabel:"Abrir asistente", cerrarLabel:"Cerrar asistente",
-    saludo:"¡Hola! Soy el asistente de Angela Farfán.\n\nTe cuento sobre el <b>taller en vivo del sábado 5 de diciembre</b>, sus servicios de capacitación y diseño instruccional, y quién es Angela. Cuando quieras avanzar, te paso con ella por WhatsApp.\n\n¿Qué te gustaría saber?",
-    saludoCta:() => ctaTaller("es"),
+    saludo:"¡Hola! Soy el asistente de Angela Farfán.\n\nTe cuento sobre sus servicios de capacitación y diseño instruccional, y quién es Angela. Cuando quieras avanzar, te paso con ella por WhatsApp.\n\n¿Qué te gustaría saber?",
     otra:"Ver otras preguntas",
     temas:[
-      /* ── Taller (prioridad) ── */
-      {q:"Taller en vivo del 5 de diciembre",
-       r:() => "<b>Crea y mejora tus materiales educativos con IA</b> es un taller virtual en vivo con Angela.\n\n• <b>Fecha:</b> sábado 5 de diciembre de 2026\n• <b>Horario:</b> 6:00 a 8:00 p. m. (hora de Perú)\n• <b>Dónde:</b> en vivo por Google Meet\n\nAprenderás a usar inteligencia artificial con criterios pedagógicos y la aplicarás con Claude, ChatGPT, NotebookLM y SIQA.lat para crear, revisar y mejorar una actividad de aprendizaje y su rúbrica." + (tallerCerrado() ? "\n\nLas inscripciones para esta fecha ya cerraron." : ""),
-       cta:() => ctaTaller("es")},
-      {q:"¿Cuánto cuesta el taller?",
-       r:() => PRECIO.es[etapaTaller()] + (tallerCerrado() ? "" : PRECIO.es.cola),
-       cta:() => ctaTaller("es")},
-      {q:"¿Qué voy a aprender en el taller?",
-       r:"En las dos horas trabajarás cuatro cosas:\n<b>1.</b> Dar instrucciones claras a la IA para elaborar materiales educativos.\n<b>2.</b> Conectar el resultado de aprendizaje, la actividad y la evaluación.\n<b>3.</b> Aplicar SIQA para crear, analizar y mejorar un material.\n<b>4.</b> Revisar los resultados con criterio docente antes de utilizarlos.\n\nPrimero verás fundamentos de IA para materiales educativos; luego, cómo aplicarlos en SIQA; y al final, una práctica acompañada para adaptar una actividad y su rúbrica a tu curso. Terminas con un borrador trabajado y criterios para seguir mejorándolo.",
-       cta:{t:"Ver qué aprenderás", h:aTaller("#aprenderas"), azul:true}},
-      {q:"¿Qué incluye y qué necesito?",
-       r:"Tu inscripción incluye:\n• Taller 100 % en vivo y práctico\n• Acceso a la grabación del taller\n• Presentación del taller en PDF\n• Desarrollo de un caso práctico paso a paso\n• 60 créditos gratuitos en la plataforma SIQA\n• Certificado digital de participación\n• Kit Creativo SIQA: plantillas editables, prompts y recursos educativos\n• Materiales y recursos complementarios\n• Creación de tu propio material educativo con IA\n• Reto creativo de 7 días para seguir practicando\n• Acceso a una comunidad de aprendizaje y consultas durante 7 días\n\nPara participar necesitas una laptop, conexión a internet y un tema o resultado de aprendizaje de tu curso.",
-       cta:{t:"Ver qué incluye", h:aTaller("#incluye"), azul:true}},
-      {q:"¿Para quién es el taller?",
-       r:"Para <b>docentes de educación superior y técnica, diseñadores instruccionales y capacitadores</b> que desean incorporar IA en la preparación de sus materiales.\n\nCada participante trabaja sobre un tema de su propio curso, así que lo que practicas lo puedes usar después.",
-       cta:{t:"Ver para quién es", h:aTaller("#para-quien"), azul:true}},
-      {q:"¿Cómo me inscribo?",
-       r:() => tallerCerrado()
-         ? "Las inscripciones para esta fecha ya cerraron.\n\nPuedes escribirle a Angela por WhatsApp para consultar."
-         : "Presiona <b>«Quiero inscribirme»</b>: se abre WhatsApp con un mensaje listo para Angela, y ella te atiende para completar tu inscripción.\n\nSi antes quieres resolver una duda sobre el taller, también puedes escribirle por ahí.",
-       cta:() => tallerCerrado() ? CONSULTA_TALLER.es : INSCRIBIR.es},
-
       /* ── Servicios ── */
       {q:"¿Qué servicios ofrece Angela?",
        r:"Se organizan en cuatro líneas:\n• <b>Capacitación docente</b>: talleres, mentoría y programas de formación.\n• <b>Diseño instruccional y curricular</b>: cursos, sílabos por competencias, matrices y rúbricas.\n• <b>Implementación de cursos virtuales</b>: producción, montaje en LMS y control de calidad.\n• <b>Gestión de programas y proyectos educativos</b>: dirección de punta a punta, con cronograma, equipo e indicadores.\n\nHay propuestas para docentes y para instituciones.",
@@ -2124,51 +2135,28 @@ const BOT = {
 
       /* ── Quién es Angela ── */
       {q:"¿Quién es Angela?",
-       r:"<b>Angela Farfán</b>: IA Product Manager, diseñadora instruccional y gestora de proyectos educativos, con más de ocho años en educación superior. Es magíster en Educación con mención en e-learning.\n\nHa trabajado con la Universidad Privada del Norte, la Universidad Tecnológica del Perú, el Instituto SISE, WeLearn, Acción Emprendedora y varias entidades del Estado. Tiene formación del BID, UNESCO-IESALC, Microsoft y PMI.\n\nHoy trabaja de forma independiente y es fundadora de <b>Diverso</b> (consultora educativa) y de <b>SIQA</b> (plataforma de gestión y calidad educativa con IA). Es quien dicta el taller del 5 de diciembre y te acompaña paso a paso.",
+       r:"<b>Angela Farfán</b>: IA Product Manager, diseñadora instruccional y gestora de proyectos educativos, con más de ocho años en educación superior. Es magíster en Educación con mención en e-learning.\n\nHa trabajado con la Universidad Privada del Norte, la Universidad Tecnológica del Perú, el Instituto SISE, WeLearn, Acción Emprendedora y varias entidades del Estado. Tiene formación del BID, UNESCO-IESALC, Microsoft y PMI.\n\nHoy trabaja de forma independiente y es fundadora de <b>Diverso</b> (consultora educativa) y de <b>SIQA</b> (plataforma de gestión y calidad educativa con IA).",
        cta:{t:"Conocer su trayectoria", h:aIndex("#quien-soy"), azul:true}},
       {q:"¿Qué es SIQA?",
-       r:"<b>SIQA</b> es la plataforma que Angela está construyendo para universidades e institutos: genera y analiza sílabos, rúbricas, planes de clase, presentaciones y bancos de preguntas dentro de las reglas de cada institución, de SUNEDU, SINEACE e ISO 21001.\n\nEn el taller, SIQA.lat es la herramienta de práctica: ahí aplicas lo aprendido, y tu inscripción incluye tu usuario y 60 créditos gratuitos.\n\nNo reemplaza el trabajo de Angela: es la versión producto de la misma forma de trabajar, para que las instituciones hagan parte por su cuenta con control de calidad.",
+       r:"<b>SIQA</b> es la plataforma que Angela está construyendo para universidades e institutos: genera y analiza sílabos, rúbricas, planes de clase, presentaciones y bancos de preguntas dentro de las reglas de cada institución, de SUNEDU, SINEACE e ISO 21001.\n\nNo reemplaza el trabajo de Angela: es la versión producto de la misma forma de trabajar, para que las instituciones hagan parte por su cuenta con control de calidad.",
        cta:{t:"Conocer SIQA", h:"https://siqa.lat", azul:true}},
       {q:"¿Qué es Desencanto? ¿También escribes?",
        r:"Sí, Angela también escribe. <b>Desencanto</b> es su serie de relatos sobre amor, desamor, familia y autoaceptación, y <b>Poliamor</b> es su poemario. Los puedes leer en Wattpad y conocer el proyecto en su página de escritura.",
        cta:{t:"Entrar a Desencanto", h:"desencanto.html", azul:true}},
       {q:"Prefiero hablar con Angela",
-       r:"Perfecto. Ella responde el mismo día.\n\nPara el taller y las consultas individuales lo más rápido es WhatsApp; para temas institucionales, eventos o alianzas, mejor por correo a angelafarfane@gmail.com.",
+       r:"Perfecto. Ella responde el mismo día.\n\nPara consultas individuales lo más rápido es WhatsApp; para temas institucionales, eventos o alianzas, mejor por correo a angelafarfane@gmail.com.",
        cta:{t:"Escribir a Angela por WhatsApp", w:"Hola Angela, vengo de tu web y quiero consultarte algo."}}
     ]
   },
   en:{
     titulo:"Angela Farfán's assistant",
     estado:"Replies instantly",
-    pie:"Automated answers · To sign up or arrange a proposal, Angela takes over on WhatsApp",
+    pie:"Automated answers · To arrange a proposal, Angela takes over on WhatsApp",
     etiqueta:"Assistant",
     abrirLabel:"Open assistant", cerrarLabel:"Close assistant",
-    saludo:"Hi! I'm Angela Farfán's assistant.\n\nI can tell you about the <b>live workshop on Saturday, December 5</b>, her teacher training and instructional design services, and who Angela is. When you're ready to move forward, I'll hand you over to her on WhatsApp.\n\nWhat would you like to know?",
-    saludoCta:() => ctaTaller("en"),
+    saludo:"Hi! I'm Angela Farfán's assistant.\n\nI can tell you about her teacher training and instructional design services, and who Angela is. When you're ready to move forward, I'll hand you over to her on WhatsApp.\n\nWhat would you like to know?",
     otra:"See other questions",
     temas:[
-      /* ── Workshop (priority) ── */
-      {q:"Live workshop on December 5",
-       r:() => "<b>Create and improve your teaching materials with AI</b> is a live online workshop with Angela.\n\n• <b>Date:</b> Saturday, December 5, 2026\n• <b>Time:</b> 6:00 to 8:00 p.m. (Peru time)\n• <b>Where:</b> live on Google Meet\n\nYou'll learn to use artificial intelligence with pedagogical criteria and apply it with Claude, ChatGPT, NotebookLM and SIQA.lat to create, review and improve a learning activity and its rubric." + (tallerCerrado() ? "\n\nRegistration for this date is now closed." : ""),
-       cta:() => ctaTaller("en")},
-      {q:"How much is the workshop?",
-       r:() => PRECIO.en[etapaTaller()] + (tallerCerrado() ? "" : PRECIO.en.cola),
-       cta:() => ctaTaller("en")},
-      {q:"What will I learn in the workshop?",
-       r:"In the two hours you'll work on four things:\n<b>1.</b> Giving AI clear instructions to produce teaching materials.\n<b>2.</b> Connecting the learning outcome, the activity and the assessment.\n<b>3.</b> Using SIQA to create, analyze and improve a material.\n<b>4.</b> Reviewing the results with a teacher's judgment before using them.\n\nFirst you'll see the fundamentals of AI for teaching materials; then how to apply them in SIQA; and finally a guided practice to adapt an activity and its rubric to your course. You finish with a worked draft and criteria to keep improving it.",
-       cta:{t:"See what you'll learn", h:aTaller("#aprenderas"), azul:true}},
-      {q:"What's included and what do I need?",
-       r:"Your registration includes:\n• 100% live, hands-on workshop\n• Access to the workshop recording\n• Workshop slides in PDF\n• A step-by-step practical case\n• 60 free credits on the SIQA platform\n• Digital certificate of participation\n• SIQA Creative Kit: editable templates, prompts and educational resources\n• Complementary materials and resources\n• Create your own educational material with AI\n• 7-day creative challenge to keep practicing\n• Access to a learning community and Q&A for 7 days\n\nTo take part you need a laptop, an internet connection and a topic or learning outcome from your course.",
-       cta:{t:"See what's included", h:aTaller("#incluye"), azul:true}},
-      {q:"Who is the workshop for?",
-       r:"For <b>higher-education and technical teachers, instructional designers and trainers</b> who want to bring AI into how they prepare their materials.\n\nEach participant works on a topic from their own course, so what you practice you can use afterwards.",
-       cta:{t:"See who it's for", h:aTaller("#para-quien"), azul:true}},
-      {q:"How do I sign up?",
-       r:() => tallerCerrado()
-         ? "Registration for this date is now closed.\n\nYou can message Angela on WhatsApp with any question."
-         : "Press <b>“Sign me up”</b>: WhatsApp opens with a message ready for Angela, and she'll help you complete your registration.\n\nIf you want to settle a question about the workshop first, you can also message her there.",
-       cta:() => tallerCerrado() ? CONSULTA_TALLER.en : INSCRIBIR.en},
-
       /* ── Services ── */
       {q:"What services does Angela offer?",
        r:"They come in four lines:\n• <b>Teacher training</b>: workshops, mentoring and training programs.\n• <b>Instructional and curriculum design</b>: courses, competency-based syllabi, matrices and rubrics.\n• <b>Online course implementation</b>: production, LMS setup and quality control.\n• <b>Management of educational programs and projects</b>: end-to-end leadership, with schedule, team and indicators.\n\nThere are proposals for teachers and for institutions.",
@@ -2197,16 +2185,16 @@ const BOT = {
 
       /* ── Who is Angela ── */
       {q:"Who is Angela?",
-       r:"<b>Angela Farfán</b>: AI Product Manager, instructional designer and educational project manager, with more than eight years in higher education. She holds a Master's in Education with an e-learning track.\n\nShe has worked with Universidad Privada del Norte, Universidad Tecnológica del Perú, Instituto SISE, WeLearn, Acción Emprendedora and several government bodies, and has training from the IDB, UNESCO-IESALC, Microsoft and PMI.\n\nToday she works independently and is the founder of <b>Diverso</b> (an educational consultancy) and <b>SIQA</b> (an AI-powered educational management and quality platform). She leads the December 5 workshop and guides you step by step.",
+       r:"<b>Angela Farfán</b>: AI Product Manager, instructional designer and educational project manager, with more than eight years in higher education. She holds a Master's in Education with an e-learning track.\n\nShe has worked with Universidad Privada del Norte, Universidad Tecnológica del Perú, Instituto SISE, WeLearn, Acción Emprendedora and several government bodies, and has training from the IDB, UNESCO-IESALC, Microsoft and PMI.\n\nToday she works independently and is the founder of <b>Diverso</b> (an educational consultancy) and <b>SIQA</b> (an AI-powered educational management and quality platform).",
        cta:{t:"See her background", h:aIndex("#quien-soy"), azul:true}},
       {q:"What is SIQA?",
-       r:"<b>SIQA</b> is the platform Angela is building for universities and institutes: it generates and analyses syllabi, rubrics, lesson plans, slide decks and question banks within each institution's rules, and those of SUNEDU, SINEACE and ISO 21001.\n\nIn the workshop, SIQA.lat is the practice tool: that's where you apply what you learn, and your registration includes your user account and 60 free credits.\n\nIt doesn't replace Angela's work: it's the product version of the same way of working, so institutions can do part of it themselves with quality control.",
+       r:"<b>SIQA</b> is the platform Angela is building for universities and institutes: it generates and analyses syllabi, rubrics, lesson plans, slide decks and question banks within each institution's rules, and those of SUNEDU, SINEACE and ISO 21001.\n\nIt doesn't replace Angela's work: it's the product version of the same way of working, so institutions can do part of it themselves with quality control.",
        cta:{t:"Discover SIQA", h:"https://siqa.lat", azul:true}},
       {q:"What is Desencanto? Do you also write?",
        r:"Yes, Angela also writes. <b>Desencanto</b> is her series of stories about love, heartbreak, family and self-acceptance, and <b>Poliamor</b> is her poetry collection. You can read them on Wattpad (in Spanish) and learn about the project on her writing page.",
        cta:{t:"Go to Desencanto", h:"desencanto.html", azul:true}},
       {q:"I'd rather talk to Angela",
-       r:"Of course. She replies the same day.\n\nFor the workshop and individual inquiries WhatsApp is fastest; for institutional matters, events or partnerships, email works better: angelafarfane@gmail.com.",
+       r:"Of course. She replies the same day.\n\nFor individual inquiries WhatsApp is fastest; for institutional matters, events or partnerships, email works better: angelafarfane@gmail.com.",
        cta:{t:"Message Angela on WhatsApp", w:"Hi Angela, I'm coming from your website and I'd like to ask you something."}}
     ]
   }
@@ -2691,6 +2679,63 @@ document.querySelectorAll(".rev").forEach((el,i) => {
   el.style.transitionDelay = Math.min(i % 4, 3) * 70 + "ms";
   io.observe(el);
 });
+
+/* ─── Capa creativa: progreso, aurora, foco del cursor, inclinación, contadores ─── */
+(function(){
+  const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fino = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const barra = document.createElement("div"); barra.id = "af-prog"; barra.setAttribute("aria-hidden","true");
+  document.body.appendChild(barra);
+  const hero = document.querySelector(".hero");
+  if (hero && !reducir){
+    const a = document.createElement("div"); a.className = "aurora"; a.setAttribute("aria-hidden","true");
+    a.innerHTML = "<i></i><i></i><i></i>"; hero.insertBefore(a, hero.firstChild);
+  }
+  let tick = false;
+  addEventListener("scroll", () => {
+    if (tick) return; tick = true;
+    requestAnimationFrame(() => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      barra.style.transform = "scaleX(" + (h > 0 ? Math.min(scrollY / h, 1) : 0) + ")";
+      tick = false;
+    });
+  }, {passive:true});
+  if (!fino) return;
+  /* foco que sigue al cursor en tarjetas */
+  document.addEventListener("pointermove", e => {
+    const c = e.target.closest && e.target.closest(".puerta,.inst,.pieza,.mas-card,.publico,.via,.taller");
+    if (c){ const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px"); }
+    const s = e.target.closest && e.target.closest(".oscuro");
+    if (s){ const r = s.getBoundingClientRect(); s.style.setProperty("--sx", (e.clientX - r.left) + "px"); s.style.setProperty("--sy", (e.clientY - r.top) + "px"); }
+  }, {passive:true});
+  if (reducir) return;
+  /* inclinación 3D de la foto */
+  const foto = document.querySelector(".hero-foto"), img = foto && foto.querySelector("img");
+  if (foto && img){
+    foto.addEventListener("pointermove", e => {
+      const r = foto.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      img.style.transform = "rotateY(" + (x * 9) + "deg) rotateX(" + (-y * 9) + "deg)";
+    });
+    foto.addEventListener("pointerleave", () => { img.style.transform = ""; });
+  }
+  /* botones magnéticos */
+  document.querySelectorAll(".hero-cta .btn, .nav .btn--azul").forEach(b => {
+    b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.transform = "translate(" + ((e.clientX - r.left - r.width/2) * .18) + "px," + ((e.clientY - r.top - r.height/2) * .25) + "px)"; });
+    b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+  });
+})();
+/* contadores animados de las cifras del hero */
+(function(){
+  const bs = document.querySelectorAll(".cifras .cifra b"); if (!bs.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const o = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; o.unobserve(e.target);
+    const b = e.target.querySelector("b"), fin = b.textContent, m = fin.match(/^(\d+)(.*)$/); if (!m) return;
+    const n = +m[1], t0 = performance.now(), dur = 1300;
+    (function paso(t){ const p = Math.min((t - t0) / dur, 1), v = Math.round(n * (1 - Math.pow(1 - p, 3)));
+      b.textContent = p < 1 ? v + m[2] : fin; if (p < 1) requestAnimationFrame(paso); })(t0);
+  }), {threshold:.6});
+  document.querySelectorAll(".cifras .cifra").forEach(c => o.observe(c));
+})();
 
 /* Si el navegador no está en español, la página abre en inglés */
 let guardado = null; try { guardado = localStorage.getItem("af-lang"); } catch(e){}
