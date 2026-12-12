@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /_src/
+Disallow: /_archivo/
+
+Sitemap: https://www.angelafarfane.com/sitemap.xml
