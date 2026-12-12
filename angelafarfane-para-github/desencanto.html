@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  
+<!-- Google Analytics 4: solo en el dominio oficial y respetando la preferencia del visitante -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){var c=null;try{c=localStorage.getItem("af-consent")}catch(e){}
+var deny=c==="denied"||navigator.globalPrivacyControl===true;
+gtag("consent","default",{analytics_storage:deny?"denied":"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+if(!/(^|\.)angelafarfane\.com$/.test(location.hostname))return;
+var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-8DDNW112SW";document.head.appendChild(s);
+gtag("js",new Date());gtag("config","G-8DDNW112SW");})();
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desencanto · Relatos de Angela Farfán</title>
+<meta name="description" content="Desencanto, relatos de Angela Farfán sobre amor, desamor, familia y autoaceptación. Léelos en Wattpad y únete a la comunidad de lectores. También: poemario Poliamor.">
+<link rel="canonical" href="https://www.angelafarfane.com/desencanto.html">
+<meta property="og:type" content="book">
+<meta property="og:title" content="Desencanto · Relatos de Angela Farfán">
+<meta property="og:description" content="Hay historias que no se olvidan. Solo aprendemos a vivir con ellas.">
+<meta property="og:url" content="https://www.angelafarfane.com/desencanto.html">
+<meta property="og:image" content="https://www.angelafarfane.com/img/escritura/og-desencanto.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070B18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#070B18; --noche2:#0D1426; --panel:#111A31;
+  --texto:#EDEAF2; --suave:#A7AEC4; --linea:rgba(237,234,242,.12);
+  --rojo:#D0301E; --brasa:#F4A340; --cian:#4FA3C7;
+  --serif:"Instrument Serif",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--noche);color:var(--texto);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brasa)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05}
+h2{font-size:clamp(34px,5vw,56px);margin:10px 0 18px}
+em{font-style:italic;color:var(--brasa)}
+
+/* hilo rojo */
+.hilo{position:absolute;left:50%;top:0;width:2px;height:100%;background:linear-gradient(to bottom,transparent,var(--rojo) 18%,var(--rojo) 82%,transparent);opacity:.55;pointer-events:none}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;background:linear-gradient(to bottom,rgba(7,11,24,.92),rgba(7,11,24,0));backdrop-filter:blur(6px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+.marca{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none}
+.marca b{color:var(--rojo);font-weight:500}
+.nav-der{display:flex;align-items:center;gap:18px}
+.nav-der a.volver{font-size:14px;color:var(--suave);text-decoration:none}
+.nav-der a.volver:hover{color:var(--texto)}
+.lang{display:flex;border:1px solid var(--linea);border-radius:999px;padding:2px}
+.lang button{background:none;border:0;color:var(--suave);font-family:var(--mono);font-size:11px;letter-spacing:.08em;padding:5px 11px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--rojo);color:#fff}
+
+/* botones */
+.btn{background:none;color:var(--texto);font-family:var(--sans);line-height:1.2;display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;text-decoration:none;padding:14px 24px;border-radius:999px;border:1px solid transparent;transition:transform .2s,background .2s,border-color .2s;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn--rojo{background:var(--rojo);color:#fff}
+.btn--rojo:hover{background:#f04a3b}
+.btn--linea{border-color:var(--linea);color:var(--texto)}
+.btn--linea:hover{border-color:var(--brasa);color:var(--brasa)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden;
+  background:radial-gradient(1000px 520px at 78% 30%,rgba(229,57,43,.20),transparent 60%),radial-gradient(800px 500px at 10% 90%,rgba(79,163,199,.14),transparent 60%),var(--noche)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;position:relative}
+.hero h1{font-size:clamp(58px,10vw,128px);letter-spacing:-.02em;margin:14px 0 22px}
+.hero h1 span{color:var(--rojo);font-style:italic}
+.frase{font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);font-style:italic;color:var(--brasa);max-width:520px;margin-bottom:14px;line-height:1.25}
+.hero p.sub{color:var(--suave);max-width:520px;margin-bottom:32px}
+.hero .acciones{display:flex;gap:12px;flex-wrap:wrap}
+.estado{display:inline-flex;align-items:center;gap:9px;margin-top:26px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--suave)}
+.estado i{width:8px;height:8px;border-radius:50%;background:var(--rojo);box-shadow:0 0 0 0 rgba(229,57,43,.6);animation:pulso 2s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 10px rgba(229,57,43,0)}100%{box-shadow:0 0 0 0 rgba(229,57,43,0)}}
+.portada{position:relative;justify-self:center;width:min(380px,78vw)}
+.portada img{border-radius:6px;box-shadow:0 40px 90px -20px rgba(229,57,43,.45),0 0 0 1px rgba(255,255,255,.07);transform:rotate(1.5deg);transition:transform .5s}
+.portada:hover img{transform:rotate(0) scale(1.02)}
+
+section{position:relative;padding:110px 0}
+.alt{background:var(--noche2)}
+
+/* sobre desencanto */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.dos p{color:var(--suave);margin-bottom:16px}
+.dos h2{max-width:520px}
+.dos p strong{color:var(--texto);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-family:var(--mono);font-size:12px;border:1px solid var(--linea);border-radius:999px;padding:6px 13px;color:var(--suave)}
+.cita{border-left:2px solid var(--rojo);padding:6px 0 6px 22px;font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);line-height:1.2;font-style:italic}
+.cita small{display:block;margin-top:16px;font-family:var(--mono);font-style:normal;font-size:12px;letter-spacing:.12em;color:var(--suave);text-transform:uppercase}
+
+/* obras */
+.obras{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px}
+.obra{background:var(--panel);border:1px solid var(--linea);border-radius:18px;padding:28px;display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:start}
+.obra img{border-radius:5px;box-shadow:0 14px 34px -10px rgba(0,0,0,.7)}
+.obra h3{font-size:30px;margin-bottom:4px}
+.obra .tipo{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brasa);margin-bottom:12px}
+.obra p{color:var(--suave);font-size:15px;margin-bottom:18px}
+.obra .btn{padding:11px 20px;font-size:14px}
+
+/* autora */
+.autora{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}
+.autora figure{position:relative}
+.autora figure img{border-radius:14px;width:100%;filter:saturate(.95)}
+.autora figure::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--rojo);border-radius:14px;z-index:-1;opacity:.6}
+.autora p{color:var(--suave);margin-bottom:16px}
+.autora p strong{color:var(--texto);font-weight:600}
+.ruta{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:24px 0;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ruta span{border:1px solid var(--linea);border-radius:999px;padding:7px 13px}
+.ruta .fin{border-color:var(--rojo);color:var(--rojo)}
+.ruta i{color:var(--rojo);font-style:normal}
+.enlace-pro{display:inline-block;margin-top:6px;color:var(--brasa);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
+
+/* comunidad */
+.comunidad .cab{max-width:680px}
+.comunidad .cab p{color:var(--suave)}
+.vias{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.via{background:var(--panel);border:1px solid var(--linea);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px;transition:border-color .25s,transform .25s}
+.via:hover{border-color:var(--rojo);transform:translateY(-4px)}
+.via .n{font-family:var(--mono);font-size:12px;color:var(--rojo);letter-spacing:.14em}
+.via h3{font-size:26px}
+.via p{color:var(--suave);font-size:15px;flex:1}
+.via .btn{align-self:flex-start;padding:11px 20px;font-size:14px}
+
+
+/* formulario */
+.form{display:flex;flex-direction:column;gap:16px;background:var(--panel);border:1px solid var(--linea);border-radius:18px;padding:28px}
+.form label{display:flex;flex-direction:column;gap:7px;font-size:14px;color:var(--suave)}
+.form input[type=text],.form select,.form textarea{background:var(--noche);border:1px solid var(--linea);border-radius:10px;color:var(--texto);font:inherit;font-size:16px;padding:12px 14px;width:100%}
+.form textarea{resize:vertical;min-height:120px}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--rojo);outline-offset:1px;border-color:transparent}
+.form .chk{flex-direction:row;align-items:flex-start;gap:10px;font-size:14px}
+.form .chk input{margin-top:4px;accent-color:var(--rojo)}
+.form .err{color:#ff8f85;font-size:14px}
+.form .env{display:flex;gap:12px;flex-wrap:wrap}
+.vias{grid-template-columns:repeat(2,1fr)!important;max-width:820px}
+
+/* flotantes + asistente */
+.flotantes{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.fab{width:58px;height:58px;display:grid;place-items:center;border:0;cursor:pointer;color:#fff;box-shadow:0 10px 28px -6px rgba(0,0,0,.6);transition:transform .2s}
+.fab:hover{transform:scale(1.07)}
+.fab svg{width:28px;height:28px;fill:currentColor}
+.fab--wa{background:#25D366;border-radius:50% 50% 50% 8px;text-decoration:none}
+.fab--bot{background:var(--rojo);border-radius:50% 50% 8px 50%}
+.fab:focus-visible{outline:3px solid var(--brasa);outline-offset:3px}
+.bot{position:fixed;right:18px;bottom:158px;z-index:85;width:min(370px,calc(100vw - 36px));max-height:min(540px,calc(100svh - 190px));display:none;flex-direction:column;background:var(--noche2);border:1px solid var(--linea);border-radius:18px;box-shadow:0 30px 70px -20px rgba(0,0,0,.8);overflow:hidden}
+.bot.on{display:flex}
+.bot-cab{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--panel);border-bottom:1px solid var(--linea)}
+.bot-cab b{font-family:var(--serif);font-weight:400;font-size:20px}
+.bot-cab small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--brasa);text-transform:uppercase}
+.bot-x{background:none;border:0;color:var(--suave);font-size:24px;line-height:1;cursor:pointer;padding:4px 8px}
+.bot-msgs{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;flex:1;font-size:15px;line-height:1.5}
+.m{max-width:88%;padding:10px 14px;border-radius:14px}
+.m.b{background:var(--panel);border:1px solid var(--linea);align-self:flex-start;border-bottom-left-radius:4px}
+.m.u{background:var(--rojo);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.m a{color:var(--brasa)}
+.m.b strong{font-weight:600}
+.bot-chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 12px}
+.bot-chips button{font:inherit;font-size:13px;background:none;color:var(--texto);border:1px solid var(--linea);border-radius:999px;padding:6px 12px;cursor:pointer}
+.bot-chips button:hover{border-color:var(--rojo);color:var(--brasa)}
+.bot-in{display:flex;gap:8px;padding:12px;border-top:1px solid var(--linea)}
+.bot-in input{flex:1;min-width:0;background:var(--noche);border:1px solid var(--linea);border-radius:999px;color:var(--texto);font:inherit;font-size:16px;padding:10px 16px}
+.bot-in input:focus{outline:2px solid var(--rojo);border-color:transparent}
+.bot-in button{background:var(--rojo);color:#fff;border:0;border-radius:999px;padding:0 18px;font:inherit;font-weight:600;cursor:pointer}
+@media (max-width:520px){.fab{width:54px;height:54px}.bot{right:10px;width:calc(100vw - 20px);bottom:150px}}
+
+footer{padding:44px 0 60px;border-top:1px solid var(--linea);color:var(--suave);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a{text-decoration:none;border-bottom:1px solid var(--linea)}
+footer a:hover{color:var(--texto)}
+
+/* revelado */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.estado i{animation:none}html{scroll-behavior:auto}}
+
+@media (max-width:900px){
+  .hero .wrap,.dos,.autora{grid-template-columns:1fr;gap:44px}
+  .hero{padding-top:96px}
+  .portada{order:-1;width:min(260px,64vw)}
+  .obras{grid-template-columns:1fr}
+  .vias{grid-template-columns:1fr!important}
+  section{padding:80px 0}
+  .nav-der a.volver{display:inline-flex;align-items:center;min-height:40px;font-size:13px;padding:6px 12px;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:var(--texto);white-space:nowrap}
+  .marca b:nth-of-type(2),.marca span{display:none}
+  .autora figure{max-width:340px}
+}
+@media (max-width:520px){
+  .obra{grid-template-columns:110px 1fr;padding:20px;gap:16px}
+  body{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="marca" href="#inicio"><b>·</b> Angela Farfán <b>/</b> <span data-i="navEsc">Escritura</span></a>
+    <div class="nav-der">
+      <a class="volver" href="index.html" data-i="navVolver">← Sitio profesional</a>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-l="es" aria-pressed="true">ES</button>
+        <button type="button" data-l="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="hilo" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" data-i="heroEyebrow">Relatos · Angela Farfán</div>
+      <h1>Des<span>-</span>encanto</h1>
+      <p class="frase" data-i="heroFrase">Hay historias que no se olvidan. Solo aprendemos a vivir con ellas.</p>
+      <p class="sub" data-i="heroSub">Una serie de relatos sobre amor, desamor, familia y la difícil tarea de aceptarse. Historias donde quizá te reconozcas.</p>
+      <div class="acciones">
+        <a class="btn btn--rojo" href="https://www.wattpad.com/story/368618152" target="_blank" rel="noopener"><span data-i="btnLeer">Leer en Wattpad</span> →</a>
+        <a class="btn btn--linea" href="#comunidad" data-i="btnUnirme">Quiero seguir las historias</a>
+      </div>
+      <div class="estado"><i></i><span data-i="estado">Primera parte «No me esperes» · en publicación</span></div>
+    </div>
+    <div class="portada rv">
+      <img src="img/escritura/desencanto-portada.webp" width="700" height="1050" alt="Portada de Desencanto: dos manos que se buscan con un hilo rojo sobre una ciudad nocturna">
+    </div>
+  </div>
+</header>
+
+<section id="desencanto">
+  <div class="wrap dos">
+    <div class="rv">
+      <div class="eyebrow" data-i="sobreEyebrow">El libro</div>
+      <h2 data-i="sobreTitulo">¡Bienvenid@s a mi universo de <em>Desencanto</em>!</h2>
+      <div class="chips">
+        <span class="chip" data-i="c1">amor</span><span class="chip" data-i="c2">desamor</span><span class="chip" data-i="c3">familia</span><span class="chip" data-i="c4">amistad</span><span class="chip" data-i="c5">autoaceptación</span><span class="chip" data-i="c6">LGBTIQ+</span>
+      </div>
+    </div>
+    <div class="rv">
+      <p data-i="sobreP1"><strong>Desencanto</strong> no es una colección de relatos sueltos: es un viaje a través de las emociones y las contradicciones que nos habitan cuando amamos, perdemos y volvemos a empezar.</p>
+      <p data-i="sobreP2">Su protagonista, Desencanto, <strong>no es perfecta</strong>. Se equivoca, duda, se aferra y se suelta, como cualquiera. Por eso sus historias duelen y también abrazan.</p>
+      <p data-i="sobreP3">Algunas páginas serán de mi vida; otras, de personas que conocí o imaginé. En todas hay algo que quizá ya sentiste.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="cita rv">
+      <span data-i="cita">«Historias donde te sentirás identificado.»</span>
+      <small data-i="citaPie">— Angela Farfán</small>
+    </div>
+  </div>
+</section>
+
+<section id="obras">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow" data-i="obrasEyebrow">Mis obras</div>
+      <h2 data-i="obrasTitulo">Lo que estoy <em>escribiendo</em></h2>
+    </div>
+    <div class="obras">
+      <article class="obra rv">
+        <img src="img/escritura/desencanto-portada.webp" width="700" height="1050" alt="Portada de Desencanto" loading="lazy">
+        <div>
+          <div class="tipo" data-i="o1Tipo">Relatos · en publicación</div>
+          <h3>Desencanto</h3>
+          <p data-i="o1Desc">Primera parte: «No me esperes». Relatos enlazados sobre amor, desamor, familia y autoaceptación.</p>
+          <a class="btn btn--linea" href="https://www.wattpad.com/story/368618152" target="_blank" rel="noopener"><span data-i="btnLeerCorto">Leer en Wattpad</span> →</a>
+        </div>
+      </article>
+      <article class="obra rv">
+        <img src="img/escritura/poliamor-portada.webp" width="420" height="650" alt="Portada del poemario Poliamor" loading="lazy">
+        <div>
+          <div class="tipo" data-i="o2Tipo">Poemario · LGTBIQ+</div>
+          <h3>Poliamor</h3>
+          <p data-i="o2Desc">Un universo lírico de amor y autodescubrimiento: desamor, engaño, ciclos tóxicos, traición y perdón, escritos para sanar y transformar.</p>
+          <a class="btn btn--linea" href="https://www.wattpad.com/story/344209626" target="_blank" rel="noopener"><span data-i="btnLeerCorto2">Leer en Wattpad</span> →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="autora">
+  <div class="wrap autora">
+    <figure class="rv"><img src="img/fotos/angela-desencanto.webp" width="640" height="640" alt="Angela Farfán, autora de Desencanto" loading="lazy"></figure>
+    <div class="rv">
+      <div class="eyebrow" data-i="aEyebrow">La autora</div>
+      <h2 data-i="aTitulo">Escribir fue siempre <em>el hilo</em></h2>
+      <div class="ruta" aria-label="Trayectoria">
+        <span data-i="r1">Periodista</span><i>→</i><span data-i="r2">Comunicadora</span><i>→</i><span data-i="r3">Especialista en e-learning</span><i>→</i><span data-i="r4">Gestora de proyectos</span><i>→</i><span class="fin" data-i="r5">Escritora</span>
+      </div>
+      <p data-i="aP1">Empecé como <strong>periodista</strong>, seguí como <strong>comunicadora</strong> y hoy trabajo como <strong>especialista en e-learning y gestora de proyectos educativos</strong>. Cambié de oficio varias veces, pero nunca dejé de escribir.</p>
+      <p data-i="aP2">Tuve <strong>Ángel Caído</strong>, un blog donde contaba mis historias, y participé en los eventos de poesía de la <strong>Casa de la Literatura</strong>. Con el tiempo se acumularon tantos escritos que necesitaba un lugar propio donde reunirlos.</p>
+      <p data-i="aP3">Este espacio es ese lugar: mi proyecto literario, con todo lo que he escrito y lo que sigue.</p>
+    </div>
+  </div>
+</section>
+
+<section class="comunidad" id="comunidad">
+  <div class="wrap">
+    <div class="cab rv">
+      <div class="eyebrow" data-i="cEyebrow">Comunidad de lectores</div>
+      <h2 data-i="cTitulo">Sigue la historia <em>desde dentro</em></h2>
+      <p data-i="cDesc">Publico nuevos capítulos de forma continua. Si quieres escribirme o recibir información, hazlo por correo; si prefieres una comunicación más cercana, por WhatsApp.</p>
+    </div>
+    <div class="vias">
+      <div class="via rv">
+        <span class="n">01</span>
+        <h3 data-i="v2T">Correo</h3>
+        <p data-i="v2D">Para escribirme o recibir información y aviso de los nuevos capítulos.</p>
+        <a class="btn btn--rojo" id="lnkMail" href="mailto:holadesencanto@gmail.com"><span data-i="v2B">Escribir a Desencanto</span> →</a>
+      </div>
+      <div class="via rv">
+        <span class="n">02</span>
+        <h3 data-i="v3T">WhatsApp</h3>
+        <p data-i="v3D">Para una comunicación más cercana: novedades, adelantos y conversación.</p>
+        <a class="btn btn--linea" id="lnkWa" href="https://wa.me/51953867652" target="_blank" rel="noopener"><span data-i="v3B">Escribirme por WhatsApp</span> →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="participa">
+  <div class="wrap dos">
+    <div class="rv">
+      <div class="eyebrow" data-i="pEyebrow">Participa</div>
+      <h2 data-i="pTitulo">Ayúdame a <em>seguir creando</em></h2>
+      <p data-i="pP1">Escribo desde mis experiencias y desde las historias de otras personas. Por eso me gustaría que seas parte de lo que estoy creando.</p>
+      <p data-i="pP2">Cuéntame una idea, un consejo, algo que te gustaría leer o una historia que te marcó. Puede inspirar un próximo relato.</p>
+    </div>
+    <form class="rv form" id="frm" novalidate>
+      <label><span data-i="fNombre">Tu nombre (opcional)</span><input type="text" id="fn" autocomplete="name"></label>
+      <label><span data-i="fTipo">¿Qué quieres compartir?</span>
+        <select id="ft">
+          <option value="idea" data-i="o_idea">Una idea</option>
+          <option value="consejo" data-i="o_consejo">Un consejo o comentario</option>
+          <option value="historia" data-i="o_historia">Una historia que me marcó</option>
+          <option value="otro" data-i="o_otro">Otro</option>
+        </select>
+      </label>
+      <label><span data-i="fMsg">Tu mensaje</span><textarea id="fm" rows="5" required></textarea></label>
+      <label class="chk"><input type="checkbox" id="fa"><span data-i="fAut">Si mi historia inspira un relato, autorizo que se use de forma anónima.</span></label>
+      <p class="err" id="ferr" role="alert" hidden data-i="fErr">Escribe tu mensaje antes de enviarlo.</p>
+      <div class="env">
+        <button type="button" class="btn btn--rojo" id="bWa"><span data-i="fWa">Enviar por WhatsApp</span> →</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Angela Farfán · <span data-i="fRes">Todos los derechos reservados.</span> <span data-i="fLema">Todas las historias son parte de un mismo hilo.</span></span>
+    <span><a href="https://www.wattpad.com/user/angelafarfane" target="_blank" rel="noopener">Wattpad @angelafarfane</a> · <a href="index.html" data-i="fPro">Sitio profesional</a> · <a href="mailto:holadesencanto@gmail.com">holadesencanto@gmail.com</a></span>
+  </div>
+</footer>
+
+<div class="bot" id="bot" role="dialog" aria-label="Asistente" aria-hidden="true">
+  <div class="bot-cab"><div><small data-i="bKick">Asistente</small><b data-i="bTit">Pregúntame sobre Desencanto</b></div><button class="bot-x" id="botX" aria-label="Cerrar">×</button></div>
+  <div class="bot-msgs" id="botMsgs" aria-live="polite"></div>
+  <div class="bot-chips" id="botChips"></div>
+  <form class="bot-in" id="botForm"><input id="botInp" type="text" autocomplete="off" aria-label="Mensaje"><button type="submit" data-i="bEnv">Enviar</button></form>
+</div>
+<div class="flotantes">
+  <button class="fab fab--bot" id="botBtn" aria-label="Abrir asistente" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 6v2h10V9H7Zm0 4v2h7v-2H7Z"/></svg></button>
+  <a class="fab fab--wa" id="waFab" href="https://wa.me/51953867652" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","@id":"https://www.angelafarfane.com/#angela","name":"Angela Farfán","url":"https://www.angelafarfane.com/","sameAs":["https://www.wattpad.com/user/angelafarfane"]},
+{"@type":"Book","name":"Desencanto","author":{"@id":"https://www.angelafarfane.com/#angela"},"inLanguage":"es","genre":"Relatos","url":"https://www.angelafarfane.com/desencanto.html","image":"https://www.angelafarfane.com/img/escritura/og-desencanto.jpg"},
+{"@type":"Book","name":"Poliamor","author":{"@id":"https://www.angelafarfane.com/#angela"},"inLanguage":"es","genre":"Poesía","url":"https://www.wattpad.com/story/344209626"}
+]}
+</script>
+
+<script>
+const T = {
+es:{
+navEsc:"Escritura", navVolver:"← Sitio profesional",
+heroEyebrow:"Relatos · Angela Farfán",
+heroFrase:"Hay historias que no se olvidan. Solo aprendemos a vivir con ellas.",
+heroSub:"Una serie de relatos sobre amor, desamor, familia y la difícil tarea de aceptarse. Historias donde quizá te reconozcas.",
+btnLeer:"Leer en Wattpad", btnUnirme:"Quiero seguir las historias",
+estado:"Primera parte «No me esperes» · en publicación",
+sobreEyebrow:"El libro",
+sobreTitulo:"¡Bienvenid@s a mi universo de <em>Desencanto</em>!",
+c1:"amor",c2:"desamor",c3:"familia",c4:"amistad",c5:"autoaceptación",c6:"LGBTIQ+",
+sobreP1:"<strong>Desencanto</strong> no es una colección de relatos sueltos: es un viaje a través de las emociones y las contradicciones que nos habitan cuando amamos, perdemos y volvemos a empezar.",
+sobreP2:"Su protagonista, Desencanto, <strong>no es perfecta</strong>. Se equivoca, duda, se aferra y se suelta, como cualquiera. Por eso sus historias duelen y también abrazan.",
+sobreP3:"Algunas páginas serán de mi vida; otras, de personas que conocí o imaginé. En todas hay algo que quizá ya sentiste.",
+cita:"«Historias donde te sentirás identificado.»", citaPie:"— Angela Farfán",
+obrasEyebrow:"Mis obras", obrasTitulo:"Lo que estoy <em>escribiendo</em>",
+o1Tipo:"Relatos · en publicación",
+o1Desc:"Primera parte: «No me esperes». Relatos enlazados sobre amor, desamor, familia y autoaceptación.",
+btnLeerCorto:"Leer en Wattpad", btnLeerCorto2:"Leer en Wattpad",
+o2Tipo:"Poemario · LGTBIQ+",
+o2Desc:"Un universo lírico de amor y autodescubrimiento: desamor, engaño, ciclos tóxicos, traición y perdón, escritos para sanar y transformar.",
+aEyebrow:"La autora", aTitulo:"Escribir fue siempre <em>el hilo</em>",
+r1:"Periodista",r2:"Comunicadora",r3:"Especialista en e-learning",r4:"Gestora de proyectos",r5:"Escritora",
+aP1:"Empecé como <strong>periodista</strong>, seguí como <strong>comunicadora</strong> y hoy trabajo como <strong>especialista en e-learning y gestora de proyectos educativos</strong>. Cambié de oficio varias veces, pero nunca dejé de escribir.",
+aP2:"Tuve <strong>Ángel Caído</strong>, un blog donde contaba mis historias, y participé en los eventos de poesía de la <strong>Casa de la Literatura</strong>. Con el tiempo se acumularon tantos escritos que necesitaba un lugar propio donde reunirlos.",
+aP3:"Este espacio es ese lugar: mi proyecto literario, con todo lo que he escrito y lo que sigue.",
+cEyebrow:"Comunidad de lectores", cTitulo:"Sigue la historia <em>desde dentro</em>",
+cDesc:"Publico nuevos capítulos de forma continua. Si quieres escribirme o recibir información, hazlo por correo; si prefieres una comunicación más cercana, por WhatsApp.",
+v2T:"Correo", v2D:"Para escribirme o recibir información y aviso de los nuevos capítulos.", v2B:"Escribir a Desencanto",
+v3T:"WhatsApp", v3D:"Para una comunicación más cercana: novedades, adelantos y conversación.", v3B:"Escribirme por WhatsApp",
+pEyebrow:"Participa", pTitulo:"Ayúdame a <em>seguir creando</em>",
+pP1:"Escribo desde mis experiencias y desde las historias de otras personas. Por eso me gustaría que seas parte de lo que estoy creando.",
+pP2:"Cuéntame una idea, un consejo, algo que te gustaría leer o una historia que te marcó. Puede inspirar un próximo relato.",
+fNombre:"Tu nombre (opcional)", fTipo:"¿Qué quieres compartir?", o_idea:"Una idea", o_consejo:"Un consejo o comentario", o_historia:"Una historia que me marcó", o_otro:"Otro",
+fMsg:"Tu mensaje", fAut:"Si mi historia inspira un relato, autorizo que se use de forma anónima.", fErr:"Escribe tu mensaje antes de enviarlo.", fWa:"Enviar por WhatsApp",
+pAsunto:"Mi aporte para Desencanto", pTipoEtq:"Tipo", pNombreEtq:"Nombre", pAutSi:"Autorizo uso anónimo si inspira un relato.", pAutNo:"Prefiero que no se use en un relato.",
+bKick:"Asistente", bTit:"Pregúntame sobre Desencanto", bEnv:"Enviar", bPh:"Escribe tu pregunta…", bAria:"Abrir asistente", waAria:"Escribir por WhatsApp", waGen:"Hola Angela, vi tu página de Desencanto.", fRes:"Todos los derechos reservados.", fLema:"Todas las historias son parte de un mismo hilo.", fPro:"Sitio profesional",
+mailAsunto:"Quiero recibir los capítulos de Desencanto",
+mailCuerpo:"Hola Angela, me gustaría recibir aviso de los nuevos capítulos de Desencanto.\n\nMi nombre: ",
+waTexto:"Hola Angela, quiero recibir novedades de Desencanto.",
+titulo:"Desencanto · Relatos de Angela Farfán"
+},
+en:{
+navEsc:"Writing", navVolver:"← Professional site",
+heroEyebrow:"Stories · Angela Farfán",
+heroFrase:"Some stories are never forgotten. We just learn to live with them.",
+heroSub:"A series of stories about love, heartbreak, family and the hard task of accepting yourself. Stories where you may recognize yourself.",
+btnLeer:"Read on Wattpad", btnUnirme:"I want to follow the stories",
+estado:"Part one “Don’t wait for me” · being published",
+sobreEyebrow:"The book",
+sobreTitulo:"Welcome to my universe of <em>Desencanto</em>!",
+c1:"love",c2:"heartbreak",c3:"family",c4:"friendship",c5:"self-acceptance",c6:"LGBTQ+",
+sobreP1:"<strong>Desencanto</strong> isn’t a set of unrelated stories: it’s a journey through the emotions and contradictions that live in us when we love, lose and begin again.",
+sobreP2:"Its protagonist, Desencanto, <strong>is not perfect</strong>. She makes mistakes, doubts, clings and lets go, like anyone. That’s why her stories hurt and also embrace.",
+sobreP3:"Some pages will be from my life; others, from people I knew or imagined. In all of them there is something you may already have felt.",
+cita:"“Stories where you’ll feel seen.”", citaPie:"— Angela Farfán",
+obrasEyebrow:"My work", obrasTitulo:"What I’m <em>writing</em>",
+o1Tipo:"Stories · being published",
+o1Desc:"Part one: “Don’t wait for me”. Linked stories about love, heartbreak, family and self-acceptance.",
+btnLeerCorto:"Read on Wattpad", btnLeerCorto2:"Read on Wattpad",
+o2Tipo:"Poetry collection · LGBTQ+",
+o2Desc:"A lyrical universe of love and self-discovery: heartbreak, deceit, toxic cycles, betrayal and forgiveness, written to heal and transform.",
+aEyebrow:"The author", aTitulo:"Writing was always <em>the thread</em>",
+r1:"Journalist",r2:"Communicator",r3:"E-learning specialist",r4:"Project manager",r5:"Writer",
+aP1:"I started as a <strong>journalist</strong>, moved on to <strong>communications</strong>, and today I work as an <strong>e-learning specialist and educational project manager</strong>. I changed careers several times, but I never stopped writing.",
+aP2:"I had <strong>Ángel Caído</strong>, a blog where I told my stories, and I took part in the poetry events at the <strong>Casa de la Literatura</strong>. Over time so many pieces piled up that I needed a place of my own to bring them together.",
+aP3:"This space is that place: my literary project, with everything I’ve written and what comes next.",
+cEyebrow:"Reader community", cTitulo:"Follow the story <em>from the inside</em>",
+cDesc:"I publish new chapters on an ongoing basis. If you want to write to me or get information, use email; if you prefer closer contact, WhatsApp.",
+v2T:"Email", v2D:"To write to me or get information and news of new chapters.", v2B:"Write to Desencanto",
+v3T:"WhatsApp", v3D:"For closer contact: news, sneak peeks and conversation.", v3B:"Message me on WhatsApp",
+pEyebrow:"Take part", pTitulo:"Help me <em>keep creating</em>",
+pP1:"I write from my own experiences and from other people’s stories. That’s why I’d love you to be part of what I’m creating.",
+pP2:"Tell me an idea, a piece of advice, something you’d like to read, or a story that marked you. It may inspire a future story.",
+fNombre:"Your name (optional)", fTipo:"What would you like to share?", o_idea:"An idea", o_consejo:"Advice or a comment", o_historia:"A story that marked me", o_otro:"Other",
+fMsg:"Your message", fAut:"If my story inspires a piece, I authorize its anonymous use.", fErr:"Please write your message before sending.", fWa:"Send by WhatsApp",
+pAsunto:"My contribution to Desencanto", pTipoEtq:"Type", pNombreEtq:"Name", pAutSi:"I authorize anonymous use if it inspires a story.", pAutNo:"I prefer it not be used in a story.",
+bKick:"Assistant", bTit:"Ask me about Desencanto", bEnv:"Send", bPh:"Type your question…", bAria:"Open assistant", waAria:"Message on WhatsApp", waGen:"Hi Angela, I saw your Desencanto page.", fRes:"All rights reserved.", fLema:"Every story is part of the same thread.", fPro:"Professional site",
+mailAsunto:"I’d like to receive Desencanto chapters",
+mailCuerpo:"Hi Angela, I’d like to be notified of new Desencanto chapters.\n\nMy name: ",
+waTexto:"Hi Angela, I’d like to get news about Desencanto.",
+titulo:"Desencanto · Stories by Angela Farfán"
+}};
+let idioma="es";
+function aplicar(l){
+  idioma=l; const d=T[l];
+  document.documentElement.lang=l; document.title=d.titulo;
+  document.querySelectorAll("[data-i]").forEach(e=>{const v=d[e.dataset.i]; if(v!==undefined) e.innerHTML=v;});
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===l)));
+  document.getElementById("lnkMail").href="mailto:holadesencanto@gmail.com?subject="+encodeURIComponent(d.mailAsunto)+"&body="+encodeURIComponent(d.mailCuerpo);
+  document.getElementById("lnkWa").href="https://wa.me/51953867652?text="+encodeURIComponent(d.waTexto);
+  try{localStorage.setItem("af-lang",l)}catch(e){}
+  if(typeof resetBot==="function") resetBot();
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>aplicar(b.dataset.l)));
+
+/* ─── Asistente ─── */
+const A=(h,x)=>`<a href="${h}" target="_blank" rel="noopener">${x}</a>`;
+const WP="https://www.wattpad.com/story/368618152", PL="https://www.wattpad.com/story/344209626", PF="https://www.wattpad.com/user/angelafarfane";
+const WAL=()=>"https://wa.me/51953867652?text="+encodeURIComponent(T[idioma].waGen);
+const BOT={
+es:{
+ saludo:"¡Hola! Soy el asistente de esta página. Puedo contarte sobre <strong>Desencanto</strong>, <strong>Poliamor</strong>, Angela y cómo participar. ¿Qué quieres saber?",
+ chips:[["libro","¿Qué es Desencanto?"],["leer","¿Dónde lo leo?"],["poliamor","Poliamor"],["autora","¿Quién es Angela?"],["capitulos","Nuevos capítulos"],["participar","Quiero participar"],["contacto","Contacto"]],
+ r:{
+  libro:"<strong>Desencanto</strong> es una serie de relatos enlazados sobre amor, desamor, familia, amistad y autoaceptación. Su protagonista, Desencanto, no es perfecta. La primera parte se llama «No me esperes» y está en publicación.",
+  leer:()=>"Puedes leerlo en Wattpad: "+A(WP,"Desencanto · Primera parte «No me esperes»")+". Mi perfil: "+A(PF,"@angelafarfane")+".",
+  poliamor:()=>"<strong>Poliamor</strong> es mi poemario LGTBIQ+: un universo lírico de amor y autodescubrimiento, con poemas sobre desamor, engaño, ciclos tóxicos, traición y perdón. Léelo en "+A(PL,"Wattpad")+".",
+  autora:"Soy Angela Farfán. Empecé como periodista, seguí como comunicadora y hoy soy especialista en e-learning y gestora de proyectos educativos. Nunca dejé de escribir: tuve el blog <em>Ángel Caído</em> y participé en eventos de poesía de la Casa de la Literatura. Esta página reúne mi proyecto literario.",
+  capitulos:()=>"Publico nuevos capítulos de forma continua. Para enterarte primero, sigue mi perfil en "+A(PF,"Wattpad")+", escríbeme a <a href=\"mailto:holadesencanto@gmail.com\">holadesencanto@gmail.com</a> o por "+A(WAL(),"WhatsApp")+".",
+  participar:"Puedes enviarme una idea, un consejo o una historia que te marcó con el formulario «Ayúdame a seguir creando» (<a href=\"#participa\" data-cerrar>ir al formulario</a>). Si tu historia inspira un relato, solo se usará de forma anónima y si tú lo autorizas.",
+  contacto:()=>"Correo: <a href=\"mailto:holadesencanto@gmail.com\">holadesencanto@gmail.com</a> (para escribirme o recibir información). WhatsApp: "+A(WAL(),"+51 953 867 652")+" (comunicación más cercana).",
+  educacion:"Además de escribir, trabajo en capacitación docente, diseño instruccional y gestión de proyectos educativos. Conoce ese lado en mi <a href=\"/\">sitio profesional</a>.",
+  real:"Algunas páginas salen de mi vida y otras de personas que conocí o imaginé. Escribo para que quien lea se sienta identificado."
+ },
+ k:{libro:["desencanto","relato","de que trata","trata","sobre que","personaje","protagonista","no me esperes"],leer:["leer","donde","wattpad","link","enlace","pagina para leer"],poliamor:["poliamor","poemario","poema","poesia","verso"],autora:["quien","autora","angela","escritora","periodista","biografia","sobre ti","comunicadora"],capitulos:["capitulo","cuando","cada cuanto","publicas","nuevo","aviso","novedad","suscrib","recibir"],participar:["idea","consejo","sugerenc","participar","aportar","ayudar","formulario","anonim","comparti","opinion"],contacto:["contacto","contactar","correo","email","mail","whatsapp","telefono","numero","escribirte","hablar"],educacion:["educacion","docente","capacitacion","curso","trabajo","profesional","learning","taller"],real:["real","verdad","autobiograf","tuya","tu vida","personal","basad","inspir"]},
+ hola:["hola","buenas","buen dia","buenos dias","hey"],
+ nada:()=>"No tengo una respuesta exacta para eso. Prueba con una de estas opciones o escríbeme directamente por "+A(WAL(),"WhatsApp")+"."
+},
+en:{
+ saludo:"Hi! I’m this page’s assistant. I can tell you about <strong>Desencanto</strong>, <strong>Poliamor</strong>, Angela and how to take part. What would you like to know?",
+ chips:[["libro","What is Desencanto?"],["leer","Where can I read it?"],["poliamor","Poliamor"],["autora","Who is Angela?"],["capitulos","New chapters"],["participar","I want to take part"],["contacto","Contact"]],
+ r:{
+  libro:"<strong>Desencanto</strong> is a series of linked stories about love, heartbreak, family, friendship and self-acceptance. Its protagonist, Desencanto, is not perfect. Part one is called “Don’t wait for me” and is being published. (The stories are written in Spanish.)",
+  leer:()=>"You can read it on Wattpad: "+A(WP,"Desencanto · Part one “No me esperes”")+". My profile: "+A(PF,"@angelafarfane")+". The stories are in Spanish.",
+  poliamor:()=>"<strong>Poliamor</strong> is my LGBTQ+ poetry collection: a lyrical universe of love and self-discovery, with poems about heartbreak, deceit, toxic cycles, betrayal and forgiveness. Read it on "+A(PL,"Wattpad")+". (In Spanish.)",
+  autora:"I’m Angela Farfán. I started as a journalist, moved into communications, and today I’m an e-learning specialist and educational project manager. I never stopped writing: I had the blog <em>Ángel Caído</em> and took part in poetry events at the Casa de la Literatura. This page brings my literary project together.",
+  capitulos:()=>"I publish new chapters on an ongoing basis. To hear first, follow my "+A(PF,"Wattpad")+" profile, write to <a href=\"mailto:holadesencanto@gmail.com\">holadesencanto@gmail.com</a> or message me on "+A(WAL(),"WhatsApp")+".",
+  participar:"You can send me an idea, advice or a story that marked you through the “Help me keep creating” form (<a href=\"#participa\" data-cerrar>go to the form</a>). If your story inspires a piece, it will only be used anonymously and only if you authorize it.",
+  contacto:()=>"Email: <a href=\"mailto:holadesencanto@gmail.com\">holadesencanto@gmail.com</a> (to write to me or get information). WhatsApp: "+A(WAL(),"+51 953 867 652")+" (closer contact).",
+  educacion:"Besides writing, I work in teacher training, instructional design and educational project management. See that side on my <a href=\"/\">professional site</a>.",
+  real:"Some pages come from my life and others from people I knew or imagined. I write so that whoever reads feels seen."
+ },
+ k:{libro:["desencanto","story","stories","what is","about","character","protagonist","dont wait"],leer:["read","where","wattpad","link"],poliamor:["poliamor","poetry","poem","verse"],autora:["who","author","angela","writer","journalist","bio","about you"],capitulos:["chapter","when","how often","publish","new","notif","news","subscribe","receive"],participar:["idea","advice","suggest","take part","participate","contribute","help","form","anonym","share","opinion"],contacto:["contact","email","mail","whatsapp","phone","number","reach","talk"],educacion:["education","teacher","training","course","work","professional","learning","workshop"],real:["real","true","autobiograph","your life","personal","based","inspir"]},
+ hola:["hi","hello","hey","good morning"],
+ nada:()=>"I don’t have an exact answer for that. Try one of these options or message me directly on "+A(WAL(),"WhatsApp")+"."
+}};
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const elBot=document.getElementById("bot"), elMsgs=document.getElementById("botMsgs"), elChips=document.getElementById("botChips"), elInp=document.getElementById("botInp"), btnBot=document.getElementById("botBtn");
+function pinta(cls,html,esTexto){const d=document.createElement("div");d.className="m "+cls;if(esTexto)d.textContent=html;else d.innerHTML=html;elMsgs.appendChild(d);elMsgs.scrollTop=elMsgs.scrollHeight}
+function respuesta(k){const b=BOT[idioma];const v=k?b.r[k]:null;return v?(typeof v==="function"?v():v):b.nada()}
+function responder(k){pinta("b",respuesta(k))}
+function resetBot(){
+  const b=BOT[idioma]; elMsgs.innerHTML=""; pinta("b",b.saludo);
+  elChips.innerHTML=""; b.chips.forEach(([k,l])=>{const x=document.createElement("button");x.type="button";x.textContent=l;x.addEventListener("click",()=>{pinta("u",l,true);setTimeout(()=>responder(k),250)});elChips.appendChild(x)});
+  const d=T[idioma]; elInp.placeholder=d.bPh; btnBot.setAttribute("aria-label",d.bAria); document.getElementById("waFab").setAttribute("aria-label",d.waAria); document.getElementById("waFab").href=WAL();
+}
+function abrir(v){elBot.classList.toggle("on",v);elBot.setAttribute("aria-hidden",String(!v));btnBot.setAttribute("aria-expanded",String(v));if(v)setTimeout(()=>elInp.focus(),50)}
+btnBot.addEventListener("click",()=>abrir(!elBot.classList.contains("on")));
+document.getElementById("botX").addEventListener("click",()=>abrir(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")abrir(false)});
+elMsgs.addEventListener("click",e=>{if(e.target.closest("[data-cerrar]"))abrir(false)});
+document.getElementById("botForm").addEventListener("submit",e=>{
+  e.preventDefault(); const q=elInp.value.trim(); if(!q)return; elInp.value=""; pinta("u",q,true);
+  const b=BOT[idioma], n=" "+norm(q)+" "; let mejor=null,max=0;
+  for(const k in b.k){let s=0;b.k[k].forEach(w=>{if(n.includes(" "+w)||n.includes(w+" "))s++});if(s>max){max=s;mejor=k}}
+  setTimeout(()=>{ if(!mejor && b.hola.some(w=>n.includes(" "+w+" "))) pinta("b",b.saludo); else responder(mejor)},300);
+});
+
+function armar(){
+  const d=T[idioma], m=document.getElementById("fm").value.trim();
+  const err=document.getElementById("ferr");
+  if(!m){err.hidden=false;document.getElementById("fm").focus();return null}
+  err.hidden=true;
+  const sel=document.getElementById("ft"), tipo=sel.options[sel.selectedIndex].textContent;
+  const n=document.getElementById("fn").value.trim();
+  return (n?d.pNombreEtq+": "+n+"\n":"")+d.pTipoEtq+": "+tipo+"\n\n"+m+"\n\n"+(document.getElementById("fa").checked?d.pAutSi:d.pAutNo);
+}
+document.getElementById("bWa").addEventListener("click",()=>{const c=armar();if(c)window.open("https://wa.me/51953867652?text="+encodeURIComponent("Desencanto · "+c),"_blank","noopener")});
+
+let g=null; try{g=localStorage.getItem("af-lang")}catch(e){}
+aplicar(g==="en"||(!g&&!(navigator.language||"es").toLowerCase().startsWith("es"))?"en":"es");
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
